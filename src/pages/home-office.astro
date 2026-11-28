@@ -1,0 +1,713 @@
+---
+export const prerender = true;
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Differentials from '../components/Differentials.astro';
+import ImpactBanner from '../components/ImpactBanner.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { COMPANY } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+import heroBg from '../assets/images/home-office-sob-medida-hero.jpg';
+import foto1 from '../assets/images/home-office-planejado-1.jpg';
+import foto2 from '../assets/images/home-office-planejado-2.jpg';
+import foto3 from '../assets/images/home-office-planejado-3.jpg';
+import fotoAmpla from '../assets/images/home-office-bancada-ampla-1.jpg';
+import fotoModerno from '../assets/images/home-office-escritorio-moderno-2.jpg';
+import fotoEstante from '../assets/images/home-office-estante-planejada-3.jpg';
+
+const pageTitle = `Home Office Sob Medida em Navegantes | Escritório Planejado | ${COMPANY.name}`;
+const pageDescription = 'Crie seu home office dos sonhos com móveis sob medida da Detaliê. Bancadas ergonômicas, estantes planejadas e ambientes que combinam estética com produtividade.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/home-office',
+});
+
+const faqs = [
+  {
+    question: 'Quais móveis são essenciais para um home office produtivo?',
+    answer: 'O trio essencial é a bancada (escrivaninha) em altura correta para evitar tensão cervical, a cadeira ergonômica e o conjunto de armazenamento — gavetas, nichos e estantes. Na Detaliê projetamos tudo integrado, aproveitando cada centímetro do seu espaço com MDF de alta resistência e ferragens silenciosas.'
+  },
+  {
+    question: 'É possível criar home office em ambientes pequenos?',
+    answer: 'Sim! Móveis sob medida são perfeitos para espaços compactos: aproveitem paredes inteiras com estantes do chão ao teto, bancadas retráteis embutidas em nichos e compartimentos que escondem impressoras e roteadores, mantendo o visual limpo e organizado.'
+  },
+  {
+    question: 'Que materiais são recomendados para móveis de home office?',
+    answer: 'Utilizamos MDF com BP (Baixa Pressão) em cores neutras ou amadeiradas, resistentes ao uso diário. Para acabamentos premium, oferecemos laminado de alto brilho, textura rústica e bordas soft-forming que eliminam quinas cortantes e valorizam o acabamento.'
+  },
+  {
+    question: 'Quanto tempo leva para entregar um home office planejado?',
+    answer: 'O prazo médio é de 30 a 45 dias úteis após a aprovação do projeto 3D. Nossa equipe de instalação realiza a montagem em um único dia, com limpeza do local ao final do processo.'
+  },
+  {
+    question: 'Vocês atendem Itajaí, Balneário Camboriú e outras cidades além de Navegantes?',
+    answer: 'Sim! Atendemos toda a região do Vale do Itajaí e Litoral Norte de Santa Catarina, incluindo Itajaí, Navegantes, Balneário Camboriú, Penha, Barra Velha e cidades vizinhas, sem custo adicional de deslocamento para a visita técnica.'
+  }
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical="/home-office"
+  ogImage="/images/logo.png"
+  jsonLd={pageSchema}
+>
+  <Breadcrumb items={[{ label: 'Home Office Sob Medida' }]} />
+
+  <!-- Hero Section -->
+  <section class="page-hero" aria-label="Apresentação Home Office Sob Medida">
+    <div class="hero-bg-wrapper">
+      <Image
+        src={heroBg}
+        alt="Home office sob medida elegante e funcional da Detaliê Móveis"
+        class="hero-bg-img"
+        width={1920}
+        height={900}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Produtividade, Organização e Design</span>
+        <h1 class="hero-title">
+          HOME OFFICE <span class="highlight">SOB MEDIDA</span>
+        </h1>
+        <p class="hero-subtitle">
+          Transforme qualquer espaço em um escritório funcional e elegante. Móveis planejados que impulsionam sua produtividade com conforto e estilo.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://bitlybr.net/Detalie"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp hero-cta-btn"
+          >
+            <WhatsAppIcon size={22} />
+            Quero um Orçamento
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introdução -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text-col">
+          <span class="badge">Detaliê Móveis Sob Medida</span>
+          <h2 class="intro-heading">O Home Office Que Eleva Sua Produtividade</h2>
+          <p class="lead-text">
+            A Detaliê projeta ambientes de trabalho que unem funcionalidade e identidade visual. Com móveis 100% sob medida, transformamos qualquer cômodo — seja quarto extra, varanda ou sala — em um home office profissional e inspirador.
+          </p>
+          <p>
+            Melhor equilíbrio entre vida profissional e pessoal: a flexibilidade do home office permite conciliar demandas profissionais com compromissos familiares. Nossos móveis ajudam a criar essa harmonia com espaços organizados, ergonômicos e visualmente agradáveis.
+          </p>
+
+          <div class="feature-bullets">
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Bancadas Ergonômicas Personalizadas:</strong> Alturas e profundidades calibradas para evitar tensão no pescoço e nos ombros durante longas jornadas de trabalho.
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Estantes e Nichos Inteligentes:</strong> Espaços para livros, decoração e equipamentos organizados de forma planejada e esteticamente impecável.
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Gestão de Cabos e Equipamentos:</strong> Passagens de fio embutidas, nichos para roteador e impressora, mantendo o visual limpo e profissional.
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-action">
+            <a
+              href="https://bitlybr.net/Detalie"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp intro-whatsapp-btn"
+            >
+              <WhatsAppIcon size={20} />
+              SOLICITAR ORÇAMENTO NO WHATSAPP
+            </a>
+          </div>
+        </div>
+
+        <div class="intro-highlight-col">
+          <div class="highlight-card">
+            <h3 class="highlight-title">Diferenciais do Home Office Detaliê</h3>
+            <ul class="highlight-list">
+              <li>
+                <span class="hl-num">100%</span>
+                <span class="hl-text">Personalizado ao seu espaço e rotina</span>
+              </li>
+              <li>
+                <span class="hl-num">3D</span>
+                <span class="hl-text">Projeto em 3D antes de produzir</span>
+              </li>
+              <li>
+                <span class="hl-num">45d</span>
+                <span class="hl-text">Prazo de entrega garantido</span>
+              </li>
+              <li>
+                <span class="hl-num">✔</span>
+                <span class="hl-text">Instalação profissional inclusa</span>
+              </li>
+            </ul>
+            <a
+              href="https://bitlybr.net/Detalie"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp highlight-cta"
+            >
+              <WhatsAppIcon size={18} />
+              Falar com Especialista
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria Triplet -->
+  <section class="photo-showcase-section">
+    <div class="container">
+      <h2 class="section-heading">Projetos de Home Office Realizados</h2>
+      <p class="section-subheading">Veja como transformamos espaços comuns em ambientes profissionais e inspiradores</p>
+      <div class="photo-triplet-grid">
+        <div class="photo-card">
+          <Image src={foto1} alt="Home office planejado com bancada sob medida" class="showcase-img" width={600} height={440} loading="lazy" />
+          <div class="photo-caption"><span>Bancada com Prateleiras</span></div>
+        </div>
+        <div class="photo-card">
+          <Image src={foto2} alt="Escritório home office moderno com armários planejados" class="showcase-img" width={600} height={440} loading="lazy" />
+          <div class="photo-caption"><span>Escritório Integrado</span></div>
+        </div>
+        <div class="photo-card">
+          <Image src={foto3} alt="Home office com estante planejada e bancada" class="showcase-img" width={600} height={440} loading="lazy" />
+          <div class="photo-caption"><span>Estante e Trabalho</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Differentials />
+
+  <!-- Extended Showcase -->
+  <section class="extended-showcase-section">
+    <div class="container">
+      <h2 class="section-heading">Ambientes Completos para Trabalho</h2>
+      <div class="extended-grid">
+        <div class="extended-main-item">
+          <Image src={fotoAmpla} alt="Home office amplo com bancada completa e nicho" class="extended-img-wide" width={1280} height={480} loading="lazy" />
+          <div class="extended-caption">
+            <h4>Bancada Ampla com Armazenamento Total</h4>
+            <p>Espaço pensado para dupla função: produtividade e organização de acervo</p>
+          </div>
+        </div>
+        <div class="extended-sub-grid">
+          <div class="extended-sub-item">
+            <Image src={fotoModerno} alt="Escritório moderno com móveis planejados" class="extended-img-sub" width={600} height={320} loading="lazy" />
+            <div class="extended-sub-caption">Escritório Moderno Integrado</div>
+          </div>
+          <div class="extended-custom-box">
+            <span class="custom-icon">🎯</span>
+            <h4>Projeto Personalizado</h4>
+            <p>Cada detalhe pensado para a sua rotina de trabalho e estilo de vida</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="custom-btn">
+              <WhatsAppIcon size={16} />
+              SOLICITAR ORÇAMENTO
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ImpactBanner />
+
+  <FAQAccordion faqs={faqs} title="Dúvidas Frequentes sobre Home Office Sob Medida" />
+
+  <!-- Outros Ambientes -->
+  <section class="other-environments-section">
+    <div class="container">
+      <h2 class="section-heading">Outros Ambientes Que Transformamos</h2>
+      <Gallery />
+    </div>
+  </section>
+
+  <Testimonials />
+  <ContactBar />
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(28,26,23,0.82) 0%, rgba(28,26,23,0.5) 60%, rgba(28,26,23,0.25) 100%);
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--color-accent);
+    background: rgba(197,164,109,0.12);
+    border: 1px solid rgba(197,164,109,0.3);
+    border-radius: var(--radius-full);
+    padding: 0.4rem 1.1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-hero);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--color-white);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .hero-title .highlight {
+    color: var(--color-accent);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: rgba(255,255,255,0.88);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  .hero-cta-btn {
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    gap: 0.6rem;
+  }
+
+  /* Intro Section */
+  .intro-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-offwhite);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .intro-heading {
+    font-family: var(--font-section);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--color-text);
+    margin-bottom: 1.25rem;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .lead-text {
+    font-size: 1.08rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .feature-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .bullet-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .bullet-icon {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .bullet-item div {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .intro-whatsapp-btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+  }
+
+  /* Highlight Card */
+  .highlight-card {
+    background: var(--color-white);
+    border: 1px solid rgba(197,164,109,0.25);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 6rem;
+  }
+
+  .highlight-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-accent);
+  }
+
+  .highlight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .highlight-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hl-num {
+    font-family: var(--font-hero);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .hl-text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  .highlight-cta {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  /* Section headings */
+  .section-heading {
+    font-family: var(--font-section);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .section-subheading {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Photo Showcase */
+  .photo-showcase-section {
+    padding: var(--spacing-xl) 0;
+    background-color: #f7f6f4;
+  }
+
+  .photo-triplet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: var(--spacing-md);
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+
+  .showcase-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card:hover .showcase-img {
+    transform: scale(1.03);
+  }
+
+  .photo-caption {
+    padding: 1rem 1.25rem;
+    background-color: var(--color-white);
+    text-align: center;
+  }
+
+  .photo-caption span {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  /* Extended Showcase */
+  .extended-showcase-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+  }
+
+  .extended-grid {
+    margin-top: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .extended-main-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  .extended-img-wide {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .extended-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+    padding: 2.5rem 2rem 1.5rem;
+    color: var(--color-white);
+  }
+
+  .extended-caption h4 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-white);
+    margin: 0 0 0.35rem 0;
+  }
+
+  .extended-caption p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    margin: 0;
+  }
+
+  .extended-sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .extended-sub-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .extended-img-sub {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .extended-sub-item:hover .extended-img-sub {
+    transform: scale(1.02);
+  }
+
+  .extended-sub-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+    padding: 1.25rem 1rem 0.75rem;
+    color: var(--color-white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .extended-custom-box {
+    height: 320px;
+    background: #fdfaf6;
+    border: 1px solid rgba(197,164,109,0.3);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .custom-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .extended-custom-box h4 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--color-black);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .extended-custom-box p {
+    font-size: 0.95rem;
+    color: var(--color-gray-medium);
+    margin: 0 0 1.5rem 0;
+    line-height: 1.5;
+  }
+
+  .custom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #25d366;
+    color: var(--color-white);
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+    transition: all 0.3s ease;
+  }
+
+  .custom-btn:hover {
+    background-color: #20ba59;
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+  }
+
+  .other-environments-section {
+    padding: var(--spacing-xl) 0;
+    background-color: #f7f6f4;
+  }
+
+  @media (max-width: 992px) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .photo-triplet-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .extended-sub-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .photo-triplet-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-img {
+      height: 300px;
+    }
+
+    .extended-img-wide {
+      height: 280px;
+    }
+
+    .page-hero {
+      min-height: 420px;
+    }
+  }
+</style>

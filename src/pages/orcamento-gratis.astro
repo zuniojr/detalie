@@ -1,0 +1,215 @@
+---
+export const prerender = true;
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Differentials from '../components/Differentials.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { COMPANY } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+import heroBg from '../assets/images/orcamento-gratis-hero.webp';
+import foto1 from '../assets/images/cozinha-planejada-moderna-ampla.jpg';
+import foto2 from '../assets/images/dormitorio-suite-sob-medida-amplo.jpg';
+import foto3 from '../assets/images/closet-planejado-amplo-iluminado-2.jpg';
+
+const pageTitle = `Orçamento Grátis de Móveis Planejados em Navegantes | ${COMPANY.name}`;
+const pageDescription = 'Solicite agora seu orçamento gratuito de móveis planejados sob medida. A Detaliê oferece projeto 3D gratuito, visita técnica no seu imóvel e orçamento sem compromisso.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/orcamento-gratis',
+});
+
+const faqs = [
+  {
+    question: 'O orçamento é realmente gratuito e sem compromisso?',
+    answer: 'Sim, 100% gratuito e sem compromisso! Realizamos a visita técnica, fazemos o levantamento das medidas, criamos o projeto 3D e apresentamos o orçamento detalhado sem cobrar nada. Você decide se quer avançar com a Detaliê sem qualquer pressão.'
+  },
+  {
+    question: 'Como solicitar o orçamento?',
+    answer: 'O jeito mais rápido é pelo WhatsApp — clique no botão e envie uma mensagem. Também pode ligar ou nos visitar no showroom em Navegantes. Nossa equipe retorna em até 2 horas em dias úteis para agendar a visita técnica gratuita ao seu imóvel.'
+  },
+  {
+    question: 'Quanto tempo leva para receber o orçamento?',
+    answer: 'Após a visita técnica, apresentamos o projeto 3D e orçamento completo em até 5 dias úteis. Você pode solicitar alterações ilimitadas no projeto antes de aprovar. Só depois da aprovação iniciamos a produção, garantindo que você fique 100% satisfeito.'
+  }
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} canonical="/orcamento-gratis" ogImage="/images/logo.png" jsonLd={pageSchema}>
+  <Breadcrumb items={[{ label: 'Orçamento Grátis' }]} />
+
+  <!-- Hero CTA Landing Page -->
+  <section class="orcamento-hero">
+    <div class="hero-bg-wrapper">
+      <Image src={heroBg} alt="Móveis planejados da Detaliê - Solicite seu orçamento grátis" class="hero-bg-img" width={1920} height={900} loading="eager" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-cta-box">
+        <span class="hero-badge">100% Gratuito e Sem Compromisso</span>
+        <h1 class="hero-title">MÓVEIS PLANEJADOS</h1>
+        <div class="hero-orcamento-words">
+          <span>QUERO UM</span>
+          <span class="highlight-word">ORÇAMENTO</span>
+          <span class="highlight-green">GRÁTIS</span>
+        </div>
+        <p class="hero-subtitle">Projeto 3D gratuito + visita técnica no seu imóvel + orçamento completo sem nenhum custo. Veja sua casa nova antes de decidir!</p>
+        <div class="hero-actions">
+          <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn-mega-cta">
+            <WhatsAppIcon size={28} />
+            <span>SOLICITAR ORÇAMENTO GRÁTIS AGORA</span>
+          </a>
+          <p class="hero-disclaimer">✅ Sem compromisso · ✅ Resposta em até 2h · ✅ Visita gratuita</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que solicitar? -->
+  <section class="why-section">
+    <div class="container">
+      <h2 class="section-heading">A Variedade que Você Precisa para Decorar Seu Espaço</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">🎨</span>
+          <h3>Projeto 3D Exclusivo</h3>
+          <p>Veja exatamente como ficará cada ambiente antes de assinar qualquer contrato. Ajustes ilimitados até ficar perfeito.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">📏</span>
+          <h3>Visita Técnica Gratuita</h3>
+          <p>Nossa equipe vai até o seu imóvel em Navegantes e toda a região para fazer o levantamento completo das medidas.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">💰</span>
+          <h3>Melhor Custo-Benefício</h3>
+          <p>Empresa local com menos intermediários, sem frete de outras cidades e suporte pós-venda rápido e eficiente.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🏆</span>
+          <h3>Qualidade Comprovada</h3>
+          <p>Mais de 10 anos de experiência, centenas de projetos entregues e clientes satisfeitos em toda a região de Navegantes.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">📅</span>
+          <h3>Prazo Garantido</h3>
+          <p>Comprometidos com o prazo acordado em contrato. Sem surpresas, sem atrasos que prejudiquem sua mudança ou reforma.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🛡️</span>
+          <h3>Garantia Diferenciada</h3>
+          <p>Todos os móveis saem com garantia contra defeitos de fabricação e assistência técnica pós-venda da equipe local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria de ambientes -->
+  <section class="ambientes-section">
+    <div class="container">
+      <h2 class="section-heading">Ambientes que Podemos Transformar para Você</h2>
+      <p class="section-subheading">Solicite um orçamento para qualquer ambiente — cada projeto é exclusivo e personalizado</p>
+      <div class="photo-triplet-grid">
+        <div class="photo-card">
+          <Image src={foto1} alt="Cozinha planejada sob medida" class="showcase-img" width={600} height={400} loading="lazy" />
+          <div class="photo-caption"><span>Cozinha Planejada</span></div>
+        </div>
+        <div class="photo-card">
+          <Image src={foto2} alt="Dormitório planejado sob medida" class="showcase-img" width={600} height={400} loading="lazy" />
+          <div class="photo-caption"><span>Dormitórios</span></div>
+        </div>
+        <div class="photo-card">
+          <Image src={foto3} alt="Closet planejado sob medida" class="showcase-img" width={600} height={400} loading="lazy" />
+          <div class="photo-caption"><span>Closets</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Differentials />
+
+  <!-- CTA Final -->
+  <section class="final-cta-section">
+    <div class="container">
+      <div class="final-cta-box">
+        <h2>Pronto para Transformar Seu Ambiente?</h2>
+        <p>Solicite agora seu orçamento gratuito. Nossa equipe entra em contato em até 2 horas em dias úteis.</p>
+        <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn-mega-cta">
+          <WhatsAppIcon size={26} />
+          <span>QUERO MEU ORÇAMENTO GRÁTIS</span>
+        </a>
+        <div class="trust-badges">
+          <span>✅ 100% Gratuito</span>
+          <span>✅ Sem Compromisso</span>
+          <span>✅ Resposta em até 2h</span>
+          <span>✅ Visita Incluída</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQAccordion faqs={faqs} title="Dúvidas sobre o Orçamento Gratuito" />
+
+  <section class="outros-section">
+    <div class="container">
+      <h2 class="section-heading">Veja Outros Ambientes que Transformamos</h2>
+      <Gallery />
+    </div>
+  </section>
+
+  <Testimonials />
+  <ContactBar />
+</Layout>
+
+<style>
+  .orcamento-hero { position: relative; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg-wrapper { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(28,26,23,0.9) 0%, rgba(28,26,23,0.65) 60%, rgba(28,26,23,0.4) 100%); }
+  .hero-container { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero-cta-box { max-width: 720px; }
+  .hero-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px; color: var(--color-accent); background: rgba(197,164,109,0.15); border: 1px solid rgba(197,164,109,0.35); border-radius: var(--radius-full); padding: 0.4rem 1.1rem; margin-bottom: 1.2rem; }
+  .hero-title { font-family: var(--font-hero); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; color: var(--color-white); line-height: 1.1; margin-bottom: 0.5rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .hero-orcamento-words { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem; }
+  .hero-orcamento-words span { font-family: var(--font-hero); font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; color: var(--color-white); line-height: 1; }
+  .highlight-word { color: var(--color-accent); }
+  .highlight-green { color: #25D366; }
+  .hero-subtitle { font-size: clamp(1rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.88); line-height: 1.6; margin-bottom: 2rem; max-width: 580px; }
+  .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .btn-mega-cta { display: inline-flex; align-items: center; gap: 0.75rem; background-color: #25D366; color: #fff; padding: 1.1rem 2.5rem; border-radius: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.5px; text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: all 0.3s ease; border: none; }
+  .btn-mega-cta:hover { background-color: #20BA59; transform: translateY(-3px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); color: #fff; }
+  .hero-disclaimer { font-size: 0.85rem; color: rgba(255,255,255,0.75); margin: 0; }
+  .why-section { padding: var(--spacing-xl) 0; background-color: var(--color-offwhite); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .why-card { background: var(--color-white); border: 1px solid rgba(197,164,109,0.15); border-radius: var(--radius-lg); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .why-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+  .why-card h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-text); margin-bottom: 0.75rem; }
+  .why-card p { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+  .ambientes-section { padding: var(--spacing-xl) 0; background-color: #f7f6f4; }
+  .section-heading { font-family: var(--font-section); font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-text); margin-bottom: 0.5rem; text-align: center; }
+  .section-subheading { font-size: 1rem; color: var(--color-text-muted); text-align: center; margin-bottom: 2.5rem; }
+  .photo-triplet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: var(--spacing-md); }
+  .photo-card { position: relative; border-radius: var(--radius-md); overflow: hidden; background-color: var(--color-white); box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .photo-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+  .showcase-img { width: 100%; height: 380px; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .photo-card:hover .showcase-img { transform: scale(1.03); }
+  .photo-caption { padding: 1rem 1.25rem; background-color: var(--color-white); text-align: center; }
+  .photo-caption span { font-size: 0.88rem; font-weight: 500; color: var(--color-text-muted); }
+  .final-cta-section { padding: var(--spacing-xl) 0; background: var(--color-primary); }
+  .final-cta-box { text-align: center; max-width: 680px; margin: 0 auto; }
+  .final-cta-box h2 { font-family: var(--font-section); font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--color-white); margin-bottom: 1rem; }
+  .final-cta-box p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+  .trust-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+  .trust-badges span { font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+  .outros-section { padding: var(--spacing-xl) 0; background-color: #f7f6f4; }
+  @media (max-width: 992px) { .why-grid { grid-template-columns: repeat(2, 1fr); } .photo-triplet-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } .photo-triplet-grid { grid-template-columns: 1fr; } .showcase-img { height: 280px; } .orcamento-hero { min-height: 480px; } .hero-orcamento-words { flex-direction: column; align-items: flex-start; } .btn-mega-cta { font-size: 0.95rem; padding: 1rem 1.75rem; } }
+</style>

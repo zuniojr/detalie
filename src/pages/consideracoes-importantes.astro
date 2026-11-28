@@ -1,0 +1,166 @@
+---
+export const prerender = true;
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { Image } from 'astro:assets';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { COMPANY } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+import heroBg from '../assets/images/cozinha-planejada-moderna-ampla.jpg';
+
+const pageTitle = `Considerações Importantes antes de Contratar Móveis Planejados | ${COMPANY.name}`;
+const pageDescription = 'Antes de contratar uma marcenaria, leia estas considerações importantes da Detaliê. Saiba o que avaliar em qualidade, prazos, contratos e materiais para fazer a melhor escolha.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/consideracoes-importantes',
+});
+---
+
+<Layout title={pageTitle} description={pageDescription} canonical="/consideracoes-importantes" ogImage="/images/logo.png" jsonLd={pageSchema}>
+  <Breadcrumb items={[{ label: 'Considerações Importantes' }]} />
+
+  <section class="page-hero">
+    <div class="hero-bg-wrapper">
+      <Image src={heroBg} alt="Considerações importantes sobre móveis planejados" class="hero-bg-img" width={1920} height={700} loading="eager" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Orientações ao Cliente</span>
+        <h1 class="hero-title">CONSIDERAÇÕES <span class="highlight">IMPORTANTES</span></h1>
+        <p class="hero-subtitle">Antes de contratar uma marcenaria, conheça os pontos essenciais para fazer a melhor escolha e garantir um projeto de qualidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="content-grid">
+        <article class="content-col">
+          <h2>O Que Avaliar Antes de Contratar Móveis Planejados</h2>
+          <p>Contratar uma marcenaria é uma decisão importante que envolve um investimento significativo e mudanças duradouras no seu lar. Para ajudar você a fazer a escolha certa, a Detaliê preparou este guia com os pontos mais importantes a considerar.</p>
+
+          <div class="consideration-card important">
+            <h3>✅ 1. Exija Projeto 3D Antes de Assinar</h3>
+            <p>Nunca aprove um orçamento sem antes visualizar o projeto em 3D. O projeto renderizado permite verificar proporções, cores, acabamentos e funcionalidade antes de qualquer produção. Empresas sérias oferecem isso gratuitamente como parte do processo.</p>
+          </div>
+
+          <div class="consideration-card">
+            <h3>📋 2. Leia o Contrato com Atenção</h3>
+            <p>O contrato deve especificar claramente: materiais utilizados (tipo e marca do MDF, ferragens), prazo de entrega com cláusula de multa por atraso, forma de pagamento (evite pagar 100% antecipado), garantia dos móveis e condições de pós-venda.</p>
+          </div>
+
+          <div class="consideration-card">
+            <h3>🔍 3. Pesquise a Reputação da Empresa</h3>
+            <p>Verifique avaliações no Google Meu Negócio, redes sociais e sites como Reclame Aqui. Peça indicações de clientes anteriores e visite projetos entregues se possível. Uma empresa séria terá orgulho de mostrar seu portfólio de trabalhos reais.</p>
+          </div>
+
+          <div class="consideration-card">
+            <h3>🪵 4. Questione os Materiais</h3>
+            <p>Pergunte especificamente: qual é a densidade do MDF usado? Quais marcas de ferragens são utilizadas? As dobradiças são com amortecimento soft-close? As corrediças das gavetas suportam quanto de peso? Materiais de qualidade fazem toda a diferença na durabilidade.</p>
+          </div>
+
+          <div class="consideration-card">
+            <h3>📅 5. Desconfie de Prazos Muito Curtos ou Longos</h3>
+            <p>O prazo médio para produção e instalação de um ambiente completo é de 30 a 45 dias úteis. Prazos muito curtos podem indicar improvisação ou materiais inferiores. Prazos excessivamente longos podem sinalizar problemas de capacidade produtiva.</p>
+          </div>
+
+          <div class="consideration-card important">
+            <h3>💰 6. Cuidado com Preços Muito Abaixo do Mercado</h3>
+            <p>Preços significativamente abaixo da concorrência quase sempre significam cortes em algum ponto: materiais inferiores, ferragens baratas, mão de obra inexperiente ou falta de garantia pós-venda. Lembre-se: móveis ruins saem mais caros ao longo do tempo quando precisam ser substituídos precocemente.</p>
+          </div>
+
+          <div class="consideration-card">
+            <h3>🛠️ 7. Pergunte sobre Pós-Venda e Garantia</h3>
+            <p>Uma boa marcenaria oferece garantia contra defeitos de fabricação e tem equipe disponível para ajustes pós-instalação. Pergunte: "Se uma dobradiça parar de funcionar em 2 anos, como funciona o atendimento?" A resposta revela muito sobre a seriedade da empresa.</p>
+          </div>
+
+          <div class="detalie-promise">
+            <h3>🏆 Por que Escolher a Detaliê?</h3>
+            <p>Na Detaliê, oferecemos tudo que um cliente exigente merece: projeto 3D gratuito, contrato transparente com todos os materiais especificados, prazo garantido por contrato, MDF de alta densidade com ferragens europeias, garantia diferenciada e equipe de pós-venda local disponível em Navegantes.</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <WhatsAppIcon size={20} />SOLICITAR ORÇAMENTO GRATUITO
+            </a>
+          </div>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-card">
+            <h3>Orçamento Transparente</h3>
+            <p>Na Detaliê, você recebe um orçamento detalhado com todos os materiais especificados. Sem surpresas.</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp sidebar-cta">
+              <WhatsAppIcon size={18} />Solicitar Orçamento
+            </a>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Checklist do Consumidor</h3>
+            <ul class="checklist">
+              <li>✅ Projeto 3D antes de assinar</li>
+              <li>✅ Contrato com materiais especificados</li>
+              <li>✅ Prazo garantido por escrito</li>
+              <li>✅ Garantia de fábrica inclusa</li>
+              <li>✅ Referências de clientes anteriores</li>
+              <li>✅ Empresa com CNPJ regularizado</li>
+              <li>✅ Equipe de pós-venda local</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Outros Ambientes</h3>
+            <ul class="sidebar-links">
+              <li><a href="/cozinha-sob-medida">Cozinha Planejada</a></li>
+              <li><a href="/dormitorio">Dormitórios</a></li>
+              <li><a href="/closets">Closets</a></li>
+              <li><a href="/orcamento-gratis">Orçamento Grátis</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <ContactBar />
+</Layout>
+
+<style>
+  .page-hero { position: relative; min-height: 400px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg-wrapper { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(28,26,23,0.88) 0%, rgba(28,26,23,0.6) 60%, rgba(28,26,23,0.35) 100%); }
+  .hero-container { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero-content { max-width: 680px; }
+  .hero-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px; color: var(--color-accent); background: rgba(197,164,109,0.12); border: 1px solid rgba(197,164,109,0.3); border-radius: var(--radius-full); padding: 0.4rem 1.1rem; margin-bottom: 1.2rem; }
+  .hero-title { font-family: var(--font-hero); font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 800; color: var(--color-white); line-height: 1.1; margin-bottom: 1.2rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .hero-title .highlight { color: var(--color-accent); }
+  .hero-subtitle { font-size: clamp(1rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.88); line-height: 1.6; max-width: 540px; }
+  .content-section { padding: var(--spacing-xl) 0; background-color: var(--color-offwhite); }
+  .content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: start; }
+  .content-col { background: var(--color-white); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); }
+  .content-col h2 { font-family: var(--font-section); font-size: clamp(1.4rem, 2.5vw, 1.9rem); color: var(--color-text); margin-bottom: 1.5rem; }
+  .content-col p { font-size: 0.98rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 0; }
+  .consideration-card { border: 1px solid rgba(197,164,109,0.15); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; background: var(--color-offwhite); }
+  .consideration-card.important { border-color: rgba(197,164,109,0.4); background: rgba(197,164,109,0.06); }
+  .consideration-card h3 { font-family: var(--font-heading); font-size: 1.05rem; color: var(--color-text); margin-bottom: 0.6rem; }
+  .consideration-card p { font-size: 0.93rem; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+  .detalie-promise { background: var(--color-primary); border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem; text-align: center; }
+  .detalie-promise h3 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-white); margin-bottom: 0.75rem; }
+  .detalie-promise p { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; line-height: 1.6; }
+  .sidebar-col { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 6rem; }
+  .sidebar-card { background: var(--color-white); border: 1px solid rgba(197,164,109,0.2); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+  .sidebar-card h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--color-text); margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--color-accent); }
+  .sidebar-card p { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+  .sidebar-cta { width: 100%; justify-content: center; font-size: 0.85rem; }
+  .checklist { display: flex; flex-direction: column; gap: 0.5rem; }
+  .checklist li { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.4; }
+  .sidebar-links { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sidebar-links li a { font-size: 0.9rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.2s; }
+  .sidebar-links li a:hover { color: var(--color-accent); }
+  .sidebar-links li a::before { content: '›'; color: var(--color-accent); font-weight: bold; }
+  @media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; gap: 2rem; } .sidebar-col { position: static; } }
+  @media (max-width: 600px) { .content-col { padding: 1.5rem; } .page-hero { min-height: 350px; } }
+</style>

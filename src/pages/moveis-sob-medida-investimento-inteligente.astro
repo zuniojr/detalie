@@ -1,0 +1,199 @@
+---
+export const prerender = true;
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { Image } from 'astro:assets';
+import Testimonials from '../components/Testimonials.astro';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { COMPANY } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+import heroBg from '../assets/images/cozinha-planejada-moderna-ampla.jpg';
+import foto1 from '../assets/images/dormitorio-suite-sob-medida-amplo.jpg';
+import foto2 from '../assets/images/closet-planejado-amplo-iluminado-2.jpg';
+import foto3 from '../assets/images/espaco-gourmet-ilha-moderna-ampla.jpg';
+
+const pageTitle = `Móveis Sob Medida: Um Investimento Inteligente | ${COMPANY.name}`;
+const pageDescription = 'Entenda por que móveis sob medida são um investimento inteligente que valoriza seu imóvel, otimiza o espaço e garante durabilidade muito superior aos móveis de série.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/moveis-sob-medida-investimento-inteligente',
+});
+
+const faqs = [
+  { question: 'Móveis sob medida realmente valorizam o imóvel?', answer: 'Sim, comprovadamente. Estudos do mercado imobiliário mostram que imóveis com móveis planejados integrados são vendidos de 10% a 20% mais caros e têm ciclos de venda até 3 vezes mais rápidos. Os compradores pagam mais por um imóvel que já está pronto para morar sem necessidade de nova reforma.' },
+  { question: 'Móveis sob medida são mais caros que móveis de série?', answer: 'O investimento inicial é superior, mas o custo total a longo prazo é significativamente menor. Móveis de série têm vida útil média de 5 a 8 anos, enquanto móveis planejados com MDF de qualidade e ferragens premium duram de 15 a 25 anos. Além disso, o aproveitamento de 100% do espaço elimina a necessidade de complementos e adaptações.' },
+  { question: 'Como os móveis sob medida otimizam melhor o espaço?', answer: 'Os móveis de série são produzidos em tamanhos padronizados que raramente se encaixam perfeitamente no seu espaço. Sobram cantos inaproveitados, espaços mortos e perdas de centímetros preciosos. Com móveis sob medida, cada milímetro é aproveitado: cantos com soluções rotativas, alturas exatas para o pé-direito do seu imóvel e profundidades calibradas ao seu uso.' }
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} canonical="/moveis-sob-medida-investimento-inteligente" ogImage="/images/logo.png" jsonLd={pageSchema}>
+  <Breadcrumb items={[{ label: 'Móveis Sob Medida: Investimento Inteligente' }]} />
+
+  <section class="page-hero">
+    <div class="hero-bg-wrapper">
+      <Image src={heroBg} alt="Móveis sob medida são um investimento inteligente" class="hero-bg-img" width={1920} height={800} loading="eager" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Investimento que se Paga com o Tempo</span>
+        <h1 class="hero-title">MÓVEIS SOB MEDIDA: <span class="highlight">INVESTIMENTO INTELIGENTE</span></h1>
+        <p class="hero-subtitle">Descubra por que móveis planejados são muito mais do que custo — são um investimento que valoriza seu imóvel e transforma sua qualidade de vida.</p>
+        <div class="hero-actions">
+          <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp hero-cta-btn">
+            <WhatsAppIcon size={22} />Solicitar Orçamento Gratuito
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="content-grid">
+        <article class="content-col">
+          <h2>Por Que Móveis Sob Medida São um Investimento Inteligente?</h2>
+          <p>Muitas pessoas ainda enxergam móveis planejados como um luxo reservado a poucos. A realidade, porém, é muito diferente: quando analisamos o custo total ao longo do tempo, os móveis sob medida representam a escolha mais econômica e inteligente para quem valoriza qualidade e durabilidade.</p>
+
+          <h3>Valorização Imobiliária</h3>
+          <p>Imóveis com móveis planejados integrados são consistentemente avaliados e vendidos por valores significativamente maiores. Compradores pagam mais por um imóvel pronto para morar, eliminando o transtorno e o custo de uma nova reforma. É comum que o investimento em móveis retorne 100% do valor na hora da venda ou locação.</p>
+
+          <h3>Durabilidade Superior</h3>
+          <p>Móveis de série produzidos em MDF de baixa densidade ou aglomerado têm vida útil de 5 a 8 anos. Móveis da Detaliê, produzidos com MDF de alta densidade (EDP), ferragens europeia de qualidade e acabamentos premium, duram de 15 a 25 anos com manutenção adequada — uma diferença de 3 vezes a durabilidade.</p>
+
+          <h3>Aproveitamento Total do Espaço</h3>
+          <p>Móveis de série são produzidos em tamanhos padrão: 60cm, 90cm, 1,20m. Sua parede tem 2,37m de largura? Sobram 57cm desperdiçados. Com móveis sob medida, cada centímetro é aproveitado, aumentando significativamente a capacidade de armazenamento sem aumentar a área do imóvel.</p>
+
+          <h3>Ergonomia e Qualidade de Vida</h3>
+          <p>Móveis com alturas calibradas para você, profundidades adequadas ao seu uso e acessórios funcionais reduzem o esforço físico diário, minimizam lesões posturais e tornam as tarefas domésticas mais rápidas e agradáveis. Uma cozinha bem planejada economiza horas por semana no preparo de refeições.</p>
+
+          <h3>Personalização Total</h3>
+          <p>Você escolhe cada detalhe: madeira, cor, textura, puxadores, acessórios e acabamentos. O resultado é um móvel que combina perfeitamente com seu estilo pessoal e com a identidade visual da sua casa, algo impossível de alcançar com móveis de série produzidos em massa.</p>
+
+          <div class="cta-inline">
+            <p>Pronto para fazer esse investimento na sua casa?</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <WhatsAppIcon size={20} />SOLICITAR ORÇAMENTO GRATUITO
+            </a>
+          </div>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-card">
+            <h3>Orçamento Gratuito</h3>
+            <p>Veja quanto custaria transformar seu lar com móveis exclusivos. Projeto 3D grátis, sem compromisso.</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp sidebar-cta">
+              <WhatsAppIcon size={18} />Projeto 3D Grátis
+            </a>
+          </div>
+
+          <div class="invest-comparison">
+            <h3>Móveis Sob Medida vs. Série</h3>
+            <div class="comparison-row">
+              <div class="comp-label">Durabilidade</div>
+              <div class="comp-vals">
+                <div class="comp-val win">15-25 anos</div>
+                <div class="comp-val lose">5-8 anos</div>
+              </div>
+            </div>
+            <div class="comparison-row">
+              <div class="comp-label">Aproveitamento</div>
+              <div class="comp-vals">
+                <div class="comp-val win">100%</div>
+                <div class="comp-val lose">~70%</div>
+              </div>
+            </div>
+            <div class="comparison-row">
+              <div class="comp-label">Personalização</div>
+              <div class="comp-vals">
+                <div class="comp-val win">Total</div>
+                <div class="comp-val lose">Mínima</div>
+              </div>
+            </div>
+            <div class="comparison-row">
+              <div class="comp-label">Valor imóvel</div>
+              <div class="comp-vals">
+                <div class="comp-val win">+15-20%</div>
+                <div class="comp-val lose">Neutro</div>
+              </div>
+            </div>
+            <div class="comp-legend">
+              <span class="legend-win">Sob Medida</span>
+              <span class="legend-lose">Série</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-heading">Ambientes Transformados pela Detaliê</h2>
+      <div class="photo-triplet-grid">
+        <div class="photo-card"><Image src={foto1} alt="Suíte planejada sob medida" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Dormitório Planejado</span></div></div>
+        <div class="photo-card"><Image src={foto2} alt="Closet planejado iluminado" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Closet com LED</span></div></div>
+        <div class="photo-card"><Image src={foto3} alt="Espaço gourmet moderno" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Espaço Gourmet</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <FAQAccordion faqs={faqs} title="Dúvidas sobre Móveis Sob Medida como Investimento" />
+  <Testimonials />
+  <ContactBar />
+</Layout>
+
+<style>
+  .page-hero { position: relative; min-height: 440px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg-wrapper { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(28,26,23,0.85) 0%, rgba(28,26,23,0.55) 60%, rgba(28,26,23,0.3) 100%); }
+  .hero-container { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero-content { max-width: 720px; }
+  .hero-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px; color: var(--color-accent); background: rgba(197,164,109,0.12); border: 1px solid rgba(197,164,109,0.3); border-radius: var(--radius-full); padding: 0.4rem 1.1rem; margin-bottom: 1.2rem; }
+  .hero-title { font-family: var(--font-hero); font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 800; color: var(--color-white); line-height: 1.15; margin-bottom: 1.2rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .hero-title .highlight { color: var(--color-accent); }
+  .hero-subtitle { font-size: clamp(1rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.88); line-height: 1.6; margin-bottom: 2rem; max-width: 580px; }
+  .hero-cta-btn { font-size: 1rem; padding: 1rem 2.2rem; gap: 0.6rem; }
+  .content-section { padding: var(--spacing-xl) 0; background-color: var(--color-offwhite); }
+  .content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: start; }
+  .content-col { background: var(--color-white); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); }
+  .content-col h2 { font-family: var(--font-section); font-size: clamp(1.4rem, 2.5vw, 1.9rem); color: var(--color-text); margin-bottom: 1.25rem; }
+  .content-col h3 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-text); margin: 1.75rem 0 0.6rem; border-left: 3px solid var(--color-accent); padding-left: 0.75rem; }
+  .content-col p { font-size: 0.98rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 0.5rem; }
+  .cta-inline { background: var(--color-offwhite); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 2rem; text-align: center; }
+  .cta-inline p { margin-bottom: 1rem; font-weight: 500; color: var(--color-text); }
+  .sidebar-col { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 6rem; }
+  .sidebar-card { background: var(--color-white); border: 1px solid rgba(197,164,109,0.2); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+  .sidebar-card h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--color-text); margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--color-accent); }
+  .sidebar-card p { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+  .sidebar-cta { width: 100%; justify-content: center; font-size: 0.85rem; }
+  .invest-comparison { background: var(--color-white); border: 1px solid rgba(197,164,109,0.2); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+  .invest-comparison h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--color-text); margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--color-accent); }
+  .comparison-row { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+  .comp-label { font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+  .comp-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .comp-val { font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); text-align: center; }
+  .comp-val.win { background: rgba(37,211,102,0.12); color: #15803d; }
+  .comp-val.lose { background: rgba(0,0,0,0.05); color: var(--color-text-muted); }
+  .comp-legend { display: flex; gap: 1rem; margin-top: 0.75rem; }
+  .legend-win { font-size: 0.75rem; color: #15803d; font-weight: 600; }
+  .legend-win::before { content: '■ '; }
+  .legend-lose { font-size: 0.75rem; color: var(--color-text-muted); }
+  .legend-lose::before { content: '■ '; }
+  .section-heading { font-family: var(--font-section); font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-text); margin-bottom: 0.5rem; text-align: center; }
+  .gallery-section { padding: var(--spacing-xl) 0; background-color: #f7f6f4; }
+  .photo-triplet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: var(--spacing-md); }
+  .photo-card { position: relative; border-radius: var(--radius-md); overflow: hidden; background-color: var(--color-white); box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s ease; }
+  .photo-card:hover { transform: translateY(-6px); }
+  .showcase-img { width: 100%; height: 380px; object-fit: cover; display: block; }
+  .photo-caption { padding: 1rem 1.25rem; background-color: var(--color-white); text-align: center; }
+  .photo-caption span { font-size: 0.88rem; font-weight: 500; color: var(--color-text-muted); }
+  @media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; gap: 2rem; } .sidebar-col { position: static; } .photo-triplet-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .photo-triplet-grid { grid-template-columns: 1fr; } .content-col { padding: 1.5rem; } .page-hero { min-height: 380px; } }
+</style>

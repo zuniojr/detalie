@@ -1,0 +1,177 @@
+---
+export const prerender = true;
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { Image } from 'astro:assets';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { COMPANY } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+import heroBg from '../assets/images/cozinha-planejada-moderna-ampla.jpg';
+import foto1 from '../assets/images/cozinha-planejada-armarios-sob-medida.jpeg';
+import foto2 from '../assets/images/cozinha-planejada-bancada-ilha.jpg';
+import foto3 from '../assets/images/espaco-gourmet-ilha-moderna-ampla.jpg';
+
+const pageTitle = `Ideias de Cozinha Planejada | Inspirações e Projetos | ${COMPANY.name}`;
+const pageDescription = 'Descubra as melhores ideias de cozinha planejada para transformar seu espaço. Projetos modernos, funcionais e personalizados com dicas exclusivas da Detaliê Móveis.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/ideias-de-cozinha-planejada',
+});
+
+const faqs = [
+  { question: 'Como escolher o estilo certo para minha cozinha planejada?', answer: 'O estilo deve harmonizar com o restante da casa e refletir seu gosto pessoal. Estilos modernos pedem linhas retas, cores neutras e acabamentos mate ou alto brilho. Rústicos usam madeira natural e detalhes amadeirados. Clássicos incorporam molduras, cores claras e puxadores ornamentados. Nossa equipe te ajuda a identificar o estilo ideal.' },
+  { question: 'Quais são as tendências em cozinhas planejadas para 2025?', answer: 'As grandes tendências incluem: cozinhas abertas integradas com sala, island kitchens (ilhas centrais), armários sem puxadores (push-to-open), bancadas em quartzo branco ou cinza, iluminação em LED embutida nos nichos, mistura de materiais (madeira+branco+preto) e torre quente com forno e micro-ondas na altura dos olhos.' },
+  { question: 'É possível ter cozinha planejada em apartamento pequeno?', answer: 'Absolutamente! Móveis sob medida são perfeitos para apartamentos compactos. Aproveitamos cada centímetro com armários até o teto, canto rotativo (lazy susan), gavetas profundas, coluna de despensa integrada e bancada que dobra como mesa refeições, criando uma cozinha completa e funcional mesmo em 6 m².' }
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} canonical="/ideias-de-cozinha-planejada" ogImage="/images/logo.png" jsonLd={pageSchema}>
+  <Breadcrumb items={[{ label: 'Ideias de Cozinha Planejada' }]} />
+
+  <section class="page-hero">
+    <div class="hero-bg-wrapper">
+      <Image src={heroBg} alt="Ideias de cozinha planejada moderna da Detaliê" class="hero-bg-img" width={1920} height={900} loading="eager" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Inspirações e Projetos Exclusivos</span>
+        <h1 class="hero-title">IDEIAS DE <span class="highlight">COZINHA PLANEJADA</span></h1>
+        <p class="hero-subtitle">Descubra projetos exclusivos, dicas de design e inspirações para criar a cozinha dos seus sonhos com móveis sob medida.</p>
+        <div class="hero-actions">
+          <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp hero-cta-btn">
+            <WhatsAppIcon size={22} />Solicitar Projeto Gratuito
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="content-grid">
+        <article class="content-col">
+          <h2>As Melhores Ideias para Cozinhas Planejadas em 2025</h2>
+          <p>Uma cozinha planejada é muito mais do que móveis bonitos — é a transformação de um espaço comum em um ambiente que facilita a rotina, valoriza o imóvel e reflete a personalidade do morador. A Detaliê reúne aqui as melhores inspirações e projetos realizados para você se inspirar.</p>
+
+          <h3>1. Cozinha Integrada com Sala de Estar</h3>
+          <p>A integração entre cozinha e sala é uma das tendências mais fortes. Ambientes abertos criam sensação de amplitude, facilitam a socialização e permitem que o cozinheiro interaja com os convidados. Uma ilha ou bancada linear faz a separação visual sem fechar o espaço.</p>
+
+          <h3>2. Armários até o Teto</h3>
+          <p>Aproveitar a altura total da parede é uma das estratégias mais inteligentes para maximizar o armazenamento sem ocupar mais área de piso. Armários do chão ao teto eliminam o espaço "morto" superior onde acumula poeira e criam um visual mais sofisticado.</p>
+
+          <h3>3. Torre Quente e Fria Integrada</h3>
+          <p>A torre quente (forno + micro-ondas na altura dos olhos) com torre fria (refrigerador embutido) cria um bloco funcional e elegante que organiza os eletrodomésticos de forma ergonômica, eliminando o esforço de abaixar para usar o forno convencional no piso.</p>
+
+          <h3>4. Bancadas em Quartzo ou Porcelanato</h3>
+          <p>As bancadas em quartzo natural ou porcelanato slim (12mm de espessura) são tendência absoluta por unir beleza, resistência a manchas e facilidade de limpeza. As cores mais pedidas são branco carrara, cinza nude e tons amadeirados em superfícies texturizadas.</p>
+
+          <h3>5. Iluminação em LED nos Nichos</h3>
+          <p>Fitas de LED instaladas sob os armários superiores e dentro dos nichos criam uma iluminação funcional para o preparo dos alimentos e ao mesmo tempo criam uma ambiência sofisticada, especialmente em cozinhas abertas com salas de estar integradas.</p>
+
+          <div class="cta-inline">
+            <p>Quer implementar essas ideias na sua cozinha?</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <WhatsAppIcon size={20} />SOLICITAR ORÇAMENTO GRATUITO
+            </a>
+          </div>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-card">
+            <h3>Solicite seu Projeto 3D Grátis</h3>
+            <p>Veja sua cozinha nova em 3D antes de decidir. Projeto gratuito e sem compromisso.</p>
+            <a href="https://bitlybr.net/Detalie" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp sidebar-cta">
+              <WhatsAppIcon size={18} />Projeto Gratuito
+            </a>
+          </div>
+
+          <div class="sidebar-card mt">
+            <h3>Outros Ambientes</h3>
+            <ul class="sidebar-links">
+              <li><a href="/dormitorio">Dormitórios</a></li>
+              <li><a href="/closets">Closets</a></li>
+              <li><a href="/banheiro">Banheiros</a></li>
+              <li><a href="/lavanderia">Lavanderias</a></li>
+              <li><a href="/espaco-gourmet">Espaço Gourmet</a></li>
+              <li><a href="/home-office">Home Office</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-heading">Projetos de Cozinha Realizados pela Detaliê</h2>
+      <div class="photo-triplet-grid">
+        <div class="photo-card"><Image src={foto1} alt="Cozinha planejada com armários modernos" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Cozinha com Armários Personalizados</span></div></div>
+        <div class="photo-card"><Image src={foto2} alt="Cozinha com bancada ilha" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Cozinha com Ilha Integrada</span></div></div>
+        <div class="photo-card"><Image src={foto3} alt="Espaço gourmet moderno" class="showcase-img" width={600} height={400} loading="lazy" /><div class="photo-caption"><span>Espaço Gourmet Integrado</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <FAQAccordion faqs={faqs} title="Perguntas Frequentes sobre Cozinhas Planejadas" />
+
+  <section class="outros-section">
+    <div class="container">
+      <h2 class="section-heading">Outros Ambientes que Transformamos</h2>
+      <Gallery />
+    </div>
+  </section>
+
+  <Testimonials />
+  <ContactBar />
+</Layout>
+
+<style>
+  .page-hero { position: relative; min-height: 480px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg-wrapper { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(28,26,23,0.82) 0%, rgba(28,26,23,0.5) 60%, rgba(28,26,23,0.25) 100%); }
+  .hero-container { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero-content { max-width: 680px; }
+  .hero-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px; color: var(--color-accent); background: rgba(197,164,109,0.12); border: 1px solid rgba(197,164,109,0.3); border-radius: var(--radius-full); padding: 0.4rem 1.1rem; margin-bottom: 1.2rem; }
+  .hero-title { font-family: var(--font-hero); font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 800; color: var(--color-white); line-height: 1.1; margin-bottom: 1.2rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .hero-title .highlight { color: var(--color-accent); }
+  .hero-subtitle { font-size: clamp(1rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.88); line-height: 1.6; margin-bottom: 2rem; max-width: 540px; }
+  .hero-cta-btn { font-size: 1rem; padding: 1rem 2.2rem; gap: 0.6rem; }
+  .content-section { padding: var(--spacing-xl) 0; background-color: var(--color-offwhite); }
+  .content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: start; }
+  .content-col { background: var(--color-white); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); }
+  .content-col h2 { font-family: var(--font-section); font-size: clamp(1.4rem, 2.5vw, 1.9rem); color: var(--color-text); margin-bottom: 1.25rem; }
+  .content-col h3 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-text); margin: 1.75rem 0 0.6rem; border-left: 3px solid var(--color-accent); padding-left: 0.75rem; }
+  .content-col p { font-size: 0.98rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 0.5rem; }
+  .cta-inline { background: var(--color-offwhite); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 2rem; text-align: center; }
+  .cta-inline p { margin-bottom: 1rem; font-weight: 500; color: var(--color-text); }
+  .sidebar-col { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 6rem; }
+  .sidebar-card { background: var(--color-white); border: 1px solid rgba(197,164,109,0.2); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+  .sidebar-card h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--color-text); margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--color-accent); }
+  .sidebar-card p { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+  .sidebar-cta { width: 100%; justify-content: center; font-size: 0.85rem; }
+  .sidebar-links { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sidebar-links li a { font-size: 0.9rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.2s; }
+  .sidebar-links li a:hover { color: var(--color-accent); }
+  .sidebar-links li a::before { content: '›'; color: var(--color-accent); font-weight: bold; }
+  .mt { margin-top: 0; }
+  .section-heading { font-family: var(--font-section); font-size: clamp(1.5rem, 3vw, 2rem); color: var(--color-text); margin-bottom: 0.5rem; text-align: center; }
+  .gallery-section { padding: var(--spacing-xl) 0; background-color: #f7f6f4; }
+  .photo-triplet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: var(--spacing-md); }
+  .photo-card { position: relative; border-radius: var(--radius-md); overflow: hidden; background-color: var(--color-white); box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .photo-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+  .showcase-img { width: 100%; height: 380px; object-fit: cover; display: block; }
+  .photo-caption { padding: 1rem 1.25rem; background-color: var(--color-white); text-align: center; }
+  .photo-caption span { font-size: 0.88rem; font-weight: 500; color: var(--color-text-muted); }
+  .outros-section { padding: var(--spacing-xl) 0; background-color: var(--color-white); }
+  @media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; gap: 2rem; } .sidebar-col { position: static; } .photo-triplet-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .photo-triplet-grid { grid-template-columns: 1fr; } .content-col { padding: 1.5rem; } .page-hero { min-height: 400px; } }
+</style>
