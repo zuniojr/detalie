@@ -1,0 +1,737 @@
+---
+export const prerender = true;
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Differentials from '../components/Differentials.astro';
+import ImpactBanner from '../components/ImpactBanner.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactBar from '../components/ContactBar.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { COMPANY, CONTACT } from '../utils/constants';
+import { getWebPageSchema } from '../utils/schema';
+
+// Importação das fotografias originais de closets em alta resolução
+import heroBg from '../assets/images/closet-sob-medida-hero.jpg';
+import foto1 from '../assets/images/closet-planejado-sob-medida-1.jpg';
+import foto2 from '../assets/images/closet-planejado-amplo-iluminado-2.jpg';
+import foto3 from '../assets/images/closet-planejado-organizacao-3.jpg';
+import fotoSuite from '../assets/images/dormitorio-suite-sob-medida-amplo.jpg';
+import fotoDetalheArmario from '../assets/images/dormitorio-armario-embutido-detalhe.jpg';
+
+const pageTitle = `Closet Planejado Sob Medida em Navegantes | ${COMPANY.name}`;
+const pageDescription = 'Transforme seu quarto com um closet planejado exclusivo da Detaliê em Navegantes e região. Organização impecável, divisões inteligentes, iluminação em LED e materiais de alto padrão.';
+
+const pageSchema = getWebPageSchema({
+  title: pageTitle,
+  description: pageDescription,
+  url: '/closets',
+});
+
+const faqs = [
+  {
+    question: 'Como funciona o planejamento de um closet sob medida?',
+    answer: 'Iniciamos mapeando todo o seu acervo de roupas, sapatos e acessórios (quantidade de vestidos longos, camisas, gavetas para peças íntimas, joias e sapateiras). A partir disso, criamos um projeto 3D milimetricamente adaptado ao seu espaço físico e à sua rotina diária.'
+  },
+  {
+    question: 'Qual é a diferença entre closet aberto e closet com portas?',
+    answer: 'O closet aberto oferece visualização rápida e sensação de boutique moderna, sendo ideal para quartos dedicados. Já o closet com portas (como portas de correr, ripadas ou em vidro reflecta) protege melhor as roupas contra poeira e luz solar direta. Na Detaliê, podemos combinar ambos os modelos no mesmo projeto.'
+  },
+  {
+    question: 'Vocês instalam iluminação em LED nos nichos e cabideiros?',
+    answer: 'Sim! A iluminação é um dos nossos grandes diferenciais. Utilizamos perfis de LED embutidos com acendimento automático por sensores de presença ou abertura de portas, garantindo requinte, valorização das peças e conforto visual.'
+  },
+  {
+    question: 'É possível fazer um closet planejado em espaços pequenos?',
+    answer: 'Com certeza. Os móveis sob medida são ideais para quartos compactos, pois aproveitam cantos difíceis, alturas do chão até o teto e utilizam ferragens inteligentes como sapateiras retráteis e portas deslizantes que não ocupam espaço de circulação.'
+  },
+  {
+    question: 'Qual é o prazo de entrega e a garantia do closet?',
+    answer: 'Trabalhamos com rigoroso cumprimento de prazos contratuais, realizando a entrega e montagem entre 30 e 45 dias úteis após a aprovação do projeto executivo. Todos os nossos móveis contam com garantia de fábrica e assistência pós-venda dedicada.'
+  }
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical="/closets"
+  ogImage="/images/logo.png"
+  jsonLd={pageSchema}
+>
+  <!-- Breadcrumb -->
+  <Breadcrumb items={[{ label: 'Closets Sob Medida' }]} />
+
+  <!-- Hero Section -->
+  <section class="page-hero" aria-label="Apresentação Closet Sob Medida">
+    <div class="hero-bg-wrapper">
+      <Image
+        src={heroBg}
+        alt="Closet planejado sob medida de alto padrão elegante da Detaliê Móveis"
+        class="hero-bg-img"
+        width={1920}
+        height={900}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Organização, Sofisticação e Praticidade</span>
+        <h1 class="hero-title">
+          CLOSET PLANEJADO <span class="highlight">SOB MEDIDA</span>
+        </h1>
+        <p class="hero-subtitle">
+          Transforme seu ambiente com um closet exclusivo. Organização impecável, funcionalidade inteligente e design personalizado para o seu estilo de vida.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://bitlybr.net/Detalie"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp hero-cta-btn"
+          >
+            <WhatsAppIcon size={22} />
+            Quero um Orçamento
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apresentação e Texto da Página -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text-col">
+          <span class="badge">Detaliê Móveis Sob Medida</span>
+          <h2 class="intro-heading">A Perfeição do Closet Planejado para o seu Dia a Dia</h2>
+          <p class="lead-text">
+            A Detaliê Móveis Sob Medida traz a excelência do closet planejado para seu quarto. Desde a seleção de materiais nobres até o design personalizado, criamos espaços organizados e elegantes que valorizam suas roupas, calçados e acessórios.
+          </p>
+          <p>
+            Soluções inteligentes que se adaptam exatamente às suas necessidades e ao tamanho do seu ambiente, oferecendo espaços de armazenamento funcionais, sofisticados e esteticamente impecáveis. Descubra o prazer de ter todas as suas peças organizadas com facilidade.
+          </p>
+
+          <div class="feature-bullets">
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Divisões Milimetricamente Planejadas:</strong> Cabideiros com alturas sob medida para vestidos longos, camisas, calceiros deslizantes e nichos modulares.
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Iluminação Integrada em LED:</strong> Perfis de iluminação suave embutidos nas prateleiras e cabides, facilitando a escolha dos looks com requinte.
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon">✔</span>
+              <div>
+                <strong>Gavetas Especiais com Amortecimento:</strong> Gaveteiros com corrediças invisíveis de fechamento suave e divisórias aveludadas para relógios e joias.
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-action">
+            <a
+              href="https://bitlybr.net/Detalie"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp intro-whatsapp-btn"
+            >
+              <WhatsAppIcon size={20} />
+              SOLICITAR ORÇAMENTO NO WHATSAPP
+            </a>
+          </div>
+        </div>
+
+        <div class="intro-highlight-col">
+          <div class="highlight-card">
+            <h3 class="highlight-title">Diferenciais do Closet Detaliê</h3>
+            <ul class="highlight-list">
+              <li>
+                <span class="hl-num">100%</span>
+                <span class="hl-desc">MDF premium com tratamentos de alta durabilidade</span>
+              </li>
+              <li>
+                <span class="hl-num">3D</span>
+                <span class="hl-desc">Projeto tridimensional interativo antes da fabricação</span>
+              </li>
+              <li>
+                <span class="hl-num">Pontual</span>
+                <span class="hl-desc">Rigoroso cumprimento do cronograma de entrega</span>
+              </li>
+              <li>
+                <span class="hl-num">Garantia</span>
+                <span class="hl-desc">Acabamento refinado e assistência pós-venda garantida</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria de Projetos de Closets (3 fotos originais) -->
+  <section class="photo-showcase-section">
+    <div class="container">
+      <SectionTitle
+        subtitle="Galeria de Projetos"
+        title="CLOSETS QUE UNEM BELEZA E MÁXIMA ORGANIZAÇÃO"
+      />
+      <div class="photo-triplet-grid">
+        <div class="photo-card">
+          <Image
+            src={foto1}
+            alt="Closet planejado sob medida com portas e espelho elegante"
+            class="showcase-img"
+            width={600}
+            height={800}
+            loading="lazy"
+          />
+          <div class="photo-caption">
+            <span>Closet sob medida com portas e divisões personalizadas</span>
+          </div>
+        </div>
+        <div class="photo-card">
+          <Image
+            src={foto2}
+            alt="Closet walk-in amplo e iluminado com ilha central e nichos abertos"
+            class="showcase-img"
+            width={600}
+            height={800}
+            loading="lazy"
+          />
+          <div class="photo-caption">
+            <span>Closet amplo com iluminação LED e nichos sofisticados</span>
+          </div>
+        </div>
+        <div class="photo-card">
+          <Image
+            src={foto3}
+            alt="Organização interna de closet planejado com gaveteiros e cabideiros"
+            class="showcase-img"
+            width={600}
+            height={800}
+            loading="lazy"
+          />
+          <div class="photo-caption">
+            <span>Gaveteiros com divisórias e calceiros inteligentes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais da Detaliê -->
+  <Differentials />
+
+  <!-- Showcase Estendido (Integração com Quarto e Detalhes) -->
+  <section class="extended-showcase-section">
+    <div class="container">
+      <SectionTitle
+        subtitle="Soluções Sob Medida"
+        title="HARMONIA PERFEITA ENTRE O QUARTO E O SEU CLOSET"
+      />
+      <div class="extended-grid">
+        <div class="extended-main-item">
+          <Image
+            src={fotoSuite}
+            alt="Suíte de casal com closet integrado e cabeceira planejada"
+            class="extended-img-wide"
+            width={1200}
+            height={600}
+            loading="lazy"
+          />
+          <div class="extended-caption">
+            <h4>Suíte Integrada com Closet</h4>
+            <p>Fluidez e sofisticação conectando o espaço de dormir ao ambiente de vestir.</p>
+          </div>
+        </div>
+        <div class="extended-sub-grid">
+          <div class="extended-sub-item">
+            <Image
+              src={fotoDetalheArmario}
+              alt="Detalhe de ferragens e acabamentos de armários sob medida"
+              class="extended-img-sub"
+              width={600}
+              height={500}
+              loading="lazy"
+            />
+            <div class="extended-sub-caption">
+              <span>Ferragens nobres e amortecimento suave</span>
+            </div>
+          </div>
+          <div class="extended-sub-item">
+            <Image
+              src={foto2}
+              alt="Nicho e prateleiras para sapatos e bolsas iluminados"
+              class="extended-img-sub"
+              width={600}
+              height={500}
+              loading="lazy"
+            />
+            <div class="extended-sub-caption">
+              <span>Sapateiras e prateleiras iluminadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner de Impacto e Chamada -->
+  <ImpactBanner
+    title="Pronto para ter o closet dos seus sonhos com projeto 3D personalizado?"
+    buttonText="FALAR COM UM CONSULTOR"
+    buttonLink="https://bitlybr.net/Detalie"
+  />
+
+  <!-- Perguntas Frequentes com Container Padronizado -->
+  <FAQAccordion
+    title="Dúvidas Frequentes sobre Closets Planejados"
+    faqs={faqs}
+  />
+
+  <!-- Outros Ambientes -->
+  <section class="other-environments-section">
+    <div class="container">
+      <SectionTitle
+        subtitle="Conheça Nossos Projetos"
+        title="OUTROS AMBIENTES SOB MEDIDA PARA INSPIRAR"
+      />
+      <Gallery limit={6} offset={0} showTitle={false} />
+    </div>
+  </section>
+
+  <!-- Depoimentos Reais -->
+  <Testimonials />
+
+  <!-- Barra de Contato Final -->
+  <ContactBar />
+</Layout>
+
+<style>
+  /* Hero Section */
+  .page-hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-black);
+    overflow: hidden;
+  }
+
+  .hero-bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(20, 20, 20, 0.88) 0%,
+      rgba(20, 20, 20, 0.72) 50%,
+      rgba(20, 20, 20, 0.85) 100%
+    );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    background: rgba(197, 164, 109, 0.15);
+    border: 1px solid rgba(197, 164, 109, 0.3);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 700;
+    color: var(--color-white);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight {
+    color: var(--color-accent);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: #e0e0e0;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-cta-btn {
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Intro Section */
+  .intro-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .badge {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .intro-heading {
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+    color: var(--color-text);
+  }
+
+  .lead-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .intro-text-col p {
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .bullet-item {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .bullet-icon {
+    color: var(--color-accent);
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .intro-action {
+    margin-top: 1.5rem;
+  }
+
+  .intro-whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: #25D366;
+    color: #ffffff;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.9rem 1.8rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .intro-whatsapp-btn:hover {
+    background-color: #20ba5a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+    color: #ffffff;
+  }
+
+  /* Highlight Card */
+  .highlight-card {
+    background: var(--color-offwhite);
+    border: 1px solid rgba(197, 164, 109, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .highlight-title {
+    font-size: 1.35rem;
+    font-family: var(--font-section);
+    margin-bottom: 1.75rem;
+    color: var(--color-text);
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 0.75rem;
+  }
+
+  .highlight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .highlight-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .hl-num {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    min-width: 75px;
+    letter-spacing: 0.5px;
+  }
+
+  .hl-desc {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.4;
+  }
+
+  /* Galeria Triplet */
+  .photo-showcase-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-sand);
+  }
+
+  .photo-triplet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .photo-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .showcase-img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .photo-card:hover .showcase-img {
+    transform: scale(1.04);
+  }
+
+  .photo-caption {
+    padding: 1.2rem;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    color: var(--color-text);
+    font-weight: 500;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  /* Extended Showcase */
+  .extended-showcase-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+  }
+
+  .extended-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .extended-main-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .extended-img-wide {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .extended-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+    color: var(--color-white);
+  }
+
+  .extended-caption h4 {
+    font-size: 1.3rem;
+    color: var(--color-accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .extended-caption p {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    margin: 0;
+  }
+
+  .extended-sub-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .extended-sub-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    height: 220px;
+  }
+
+  .extended-img-sub {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .extended-sub-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.85rem 1.25rem;
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--color-white);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  /* Other Environments */
+  .other-environments-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-sand);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .photo-triplet-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .extended-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .extended-img-wide {
+      min-height: 320px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .photo-triplet-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-img {
+      height: 340px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+    }
+  }
+</style>
