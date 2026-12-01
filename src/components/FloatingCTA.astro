@@ -50,9 +50,24 @@ const { context } = Astro.props;
     background: #25D366;
     color: var(--color-white);
     box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
-    transition: var(--transition);
-    animation: whatsapp-pulse 2s infinite;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    animation: whatsapp-float-bob 3s ease-in-out infinite;
     position: relative;
+  }
+
+  .floating-cta::before,
+  .floating-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.6);
+    animation: whatsapp-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+  }
+
+  .floating-cta::after {
+    animation-delay: 1.2s;
   }
 
   .floating-cta svg circle {
@@ -62,22 +77,43 @@ const { context } = Astro.props;
   .floating-cta svg {
     width: 36px;
     height: 36px;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .floating-cta:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.6);
+    transform: scale(1.12);
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.65);
   }
 
-  @keyframes whatsapp-pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  .floating-cta:hover svg {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  @keyframes whatsapp-float-bob {
+    0%, 100% {
+      transform: translateY(0);
     }
-    70% {
-      box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes whatsapp-ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-cta,
+    .floating-cta::before,
+    .floating-cta::after {
+      animation: none;
     }
   }
 
