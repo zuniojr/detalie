@@ -58,10 +58,9 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: 'Início', href: '/' },
-  { label: 'Quem Somos', href: '/quem-somos' },
-  { label: 'Produtos e Serviços', href: '/produtos-e-servicos' },
+  { label: 'Sobre', href: '/quem-somos' },
+  { label: 'Soluções', href: '/produtos-e-servicos' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contato', href: '/contato' },
 ] as const;
 
 export const LEGAL_LINKS = [

@@ -35,16 +35,19 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="nav-menu" aria-label="Navegação principal">
-      {NAV_LINKS.map((link) => {
-        const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
-        return (
-          <a href={link.href} class={isActive ? 'active' : ''}>
-            {link.label}
-          </a>
-        );
-      })}
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-menu" aria-label="Navegação principal">
+        {NAV_LINKS.map((link) => {
+          const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+          return (
+            <a href={link.href} class={isActive ? 'active' : ''}>
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+      <a href="/contato" class="btn-header-cta">Fale Conosco</a>
+    </div>
 
     <!-- Mobile Hamburger Toggle -->
     <button
@@ -83,6 +86,9 @@ const currentPath = Astro.url.pathname;
         </a>
       );
     })}
+    <a href="/contato" class={currentPath === '/contato' ? 'active' : ''}>
+      Fale Conosco
+    </a>
   </nav>
 
   <div class="mobile-drawer-footer">
@@ -193,9 +199,15 @@ const currentPath = Astro.url.pathname;
   .nav-bar-inner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 4rem;
-    padding: 1.25rem 0;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.1rem 0;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
   }
 
   .nav-logo img {
@@ -209,20 +221,43 @@ const currentPath = Astro.url.pathname;
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   .nav-menu a {
     color: var(--color-white);
     font-family: var(--font-ui);
     font-weight: 700;
-    font-size: 0.9rem;
-    text-transform: none;
-    letter-spacing: 0.2px;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     padding-bottom: 4px;
     border-bottom: 2px solid transparent;
     transition: var(--transition-fast);
     white-space: nowrap;
+  }
+
+  .btn-header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+    transition: var(--transition-fast);
+  }
+
+  .btn-header-cta:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-white);
+    transform: translateY(-1px);
   }
 
   .nav-menu a:hover {
@@ -387,19 +422,22 @@ const currentPath = Astro.url.pathname;
   }
 
   /* Responsive Rules */
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .nav-bar-inner {
       justify-content: space-between;
       gap: 0;
     }
 
-    .nav-menu {
+    .nav-right {
       display: none;
     }
 
     .menu-toggle {
       display: block;
     }
+  }
+
+  @media (max-width: 768px) {
 
     .top-bar-inner {
       flex-direction: column;
