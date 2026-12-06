@@ -164,13 +164,28 @@ const whatsappUrl = CONTACT.whatsappMessage('móveis planejados');
 
   @media (max-width: 576px) {
     .hero {
-      min-height: 75vh;
-      background-color: #040506;
+      min-height: 80vh;
+      align-items: flex-end;
     }
 
     .hero-bg-img {
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
+    }
+
+    .hero-bg-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(4, 5, 6, 0.15) 0%,
+        rgba(4, 5, 6, 0.35) 55%,
+        rgba(4, 5, 6, 0.75) 100%
+      );
+    }
+
+    .hero-btn {
+      font-size: 0.85rem;
+      padding: 0.95rem 1rem;
+      white-space: nowrap;
     }
 
     .hero-card {
