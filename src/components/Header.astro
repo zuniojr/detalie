@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { CONTACT, ADDRESS, NAV_LINKS, COMPANY } from '../utils/constants';
 import logoImg from '../assets/images/logo.png';
-import WhatsAppIcon from './WhatsAppIcon.astro';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -46,106 +45,11 @@ const currentPath = Astro.url.pathname;
           );
         })}
       </nav>
-      <a href="/contato" class="btn-header-cta">Fale Conosco</a>
     </div>
 
-    <!-- Mobile Hamburger Toggle -->
-    <button
-      id="menu-toggle"
-      class="menu-toggle"
-      aria-label="Abrir menu de navegação"
-      aria-expanded="false"
-      aria-controls="mobile-drawer"
-    >
-      <span class="hamburger-box">
-        <span class="hamburger-inner"></span>
-      </span>
-    </button>
   </div>
 </header>
 
-<!-- Mobile Off-Canvas Drawer -->
-<div id="mobile-overlay" class="mobile-overlay" aria-hidden="true"></div>
-<aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile" aria-hidden="true">
-  <div class="mobile-drawer-header">
-    <Image src={logoImg} alt={COMPANY.name} width={160} height={54} loading="eager" />
-    <button id="menu-close" class="menu-close" aria-label="Fechar menu">
-      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-
-  <nav class="mobile-nav">
-    {NAV_LINKS.map((link) => {
-      const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
-      return (
-        <a href={link.href} class={isActive ? 'active' : ''}>
-          {link.label}
-        </a>
-      );
-    })}
-    <a href="/contato" class={currentPath === '/contato' ? 'active' : ''}>
-      Fale Conosco
-    </a>
-  </nav>
-
-  <div class="mobile-drawer-footer">
-    <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-full">
-      <WhatsAppIcon size={20} />
-      Fazer Orçamento Grátis
-    </a>
-
-    <div class="mobile-contact-info">
-      <p>📞 {CONTACT.phone}</p>
-      <p>📍 {ADDRESS.full}</p>
-    </div>
-  </div>
-</aside>
-
-<script>
-  function setupMobileMenu() {
-    const toggleBtn = document.getElementById('menu-toggle');
-    const closeBtn = document.getElementById('menu-close');
-    const drawer = document.getElementById('mobile-drawer');
-    const overlay = document.getElementById('mobile-overlay');
-
-    if (!toggleBtn || !drawer || !overlay) return;
-
-    function openMenu() {
-      drawer?.classList.add('open');
-      overlay?.classList.add('open');
-      toggleBtn?.setAttribute('aria-expanded', 'true');
-      drawer?.setAttribute('aria-hidden', 'false');
-      overlay?.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      drawer?.classList.remove('open');
-      overlay?.classList.remove('open');
-      toggleBtn?.setAttribute('aria-expanded', 'false');
-      drawer?.setAttribute('aria-hidden', 'true');
-      overlay?.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    toggleBtn.addEventListener('click', openMenu);
-    closeBtn?.addEventListener('click', closeMenu);
-    overlay.addEventListener('click', closeMenu);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) {
-        closeMenu();
-      }
-    });
-  }
-
-  // Executar no load e transição de páginas Astro (view transitions)
-  setupMobileMenu();
-  document.addEventListener('astro:page-load', setupMobileMenu);
-</script>
 
 <style>
   /* Top Bar */
@@ -424,16 +328,36 @@ const currentPath = Astro.url.pathname;
   /* Responsive Rules */
   @media (max-width: 900px) {
     .nav-bar-inner {
-      justify-content: space-between;
-      gap: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.25rem 0;
+    }
+
+    .nav-logo {
+      display: flex;
+      justify-content: center;
     }
 
     .nav-right {
-      display: none;
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
-    .menu-toggle {
-      display: block;
+    .nav-menu {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .nav-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      border-bottom: none;
+      padding-bottom: 0;
     }
   }
 
