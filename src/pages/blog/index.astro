@@ -411,7 +411,8 @@ const formattedFeaturedDate = featuredPost
   .featured-meta {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
     font-size: 0.85rem;
     color: var(--color-text-muted);
     margin-bottom: 1rem;
@@ -651,6 +652,27 @@ const formattedFeaturedDate = featuredPost
   @media (max-width: 576px) {
     .blog-grid {
       grid-template-columns: 1fr;
+    }
+
+    .featured-content {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .featured-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .banner-card {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .banner-btn {
+      width: 100%;
+      justify-content: center;
+      white-space: normal;
+      text-align: center;
+      padding: 0.9rem 1.25rem;
     }
 
     .filter-bar {

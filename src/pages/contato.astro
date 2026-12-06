@@ -124,9 +124,12 @@ const pageSchema = getWebPageSchema({
     flex-shrink: 0;
   }
 
+  .info-content { min-width: 0; }
   .info-content h3 {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    overflow-wrap: anywhere;
+    display: inline-block;
     margin-bottom: 0.25rem;
     color: var(--color-text);
   }
@@ -140,7 +143,9 @@ const pageSchema = getWebPageSchema({
   .info-link {
     font-family: var(--font-ui);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    overflow-wrap: anywhere;
+    display: inline-block;
     color: var(--color-primary);
   }
 

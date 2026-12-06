@@ -164,11 +164,11 @@ const whatsappUrl = CONTACT.whatsappMessage('móveis planejados');
 
   @media (max-width: 576px) {
     .hero {
-      min-height: 75vh;
+      min-height: clamp(440px, 70vh, 580px);
     }
 
     .hero-card {
-      padding: 2rem 1.25rem;
+      padding: 2rem 0.5rem;
     }
 
     .hero-actions {
@@ -178,6 +178,7 @@ const whatsappUrl = CONTACT.whatsappMessage('móveis planejados');
 
     .hero-actions .btn {
       width: 100%;
+      white-space: normal;
     }
   }
 </style>

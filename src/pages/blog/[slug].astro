@@ -529,6 +529,14 @@ const articleSchema = {
     margin-bottom: 0.5rem;
   }
 
+  .article-content :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+
   /* Imagens dentro do conteúdo Markdown */
   .article-content :global(img) {
     border-radius: var(--radius-md);
@@ -659,6 +667,7 @@ const articleSchema = {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    min-height: 44px;
     padding: 0.85rem 1.25rem;
     font-family: var(--font-heading);
     font-size: 0.9rem;
@@ -711,8 +720,8 @@ const articleSchema = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-md);
     border: 1px solid rgba(0, 0, 0, 0.1);
     background: var(--color-white);
@@ -874,6 +883,10 @@ const articleSchema = {
   }
 
   @media (max-width: 576px) {
+    .article-content {
+      overflow-wrap: anywhere;
+    }
+
     .related-grid {
       grid-template-columns: 1fr;
     }

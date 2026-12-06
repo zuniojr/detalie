@@ -120,7 +120,7 @@ function getInitials(name: string) {
 
   .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
   }
 
@@ -248,8 +248,12 @@ function getInitials(name: string) {
       padding: 4rem 0;
     }
 
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
     .section-title {
-      font-size: 2.5rem;
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
     }
 
     .testimonials-grid {
