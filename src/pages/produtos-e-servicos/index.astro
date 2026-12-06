@@ -267,10 +267,27 @@ const pageSchema = getWebPageSchema({
   @media (max-width: 992px) {
     .category-detail-card,
     .category-detail-card:nth-child(even) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       direction: ltr;
       gap: 1.5rem;
       padding: 1.5rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .card-img-container,
+    .card-info {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card-actions .btn,
+    .btn-detail {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      justify-content: center;
+      box-sizing: border-box;
     }
   }
 </style>
