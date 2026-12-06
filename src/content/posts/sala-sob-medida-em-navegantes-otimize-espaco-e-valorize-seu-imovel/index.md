@@ -4,7 +4,7 @@ date: 2025-05-28
 categories: 
   - "ambientes-planejados"
   - "dicas-de-organizacao-e-funcionalidade"
-coverImage: "cover.webp"
+coverImage: "sala-sob-medida-em-navegantes-otimize-espaco-e-valorize-seu-imovel-capa.webp"
 ---
 
 Imagine uma sala onde cada móvel parece feito sob encomenda para você.

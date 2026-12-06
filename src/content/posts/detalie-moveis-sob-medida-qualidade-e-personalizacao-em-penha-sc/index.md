@@ -12,7 +12,7 @@ tags:
   - "moveis-de-qualidade"
   - "moveis-para-escritorio"
   - "moveis-sob-medida-penha"
-coverImage: "cover.jpeg"
+coverImage: "detalie-moveis-sob-medida-qualidade-e-personalizacao-em-penha-sc-capa.webp"
 ---
 
 Procurando **móveis sob medida** em **Penha, Santa Catarina**, que unam funcionalidade, design e durabilidade?

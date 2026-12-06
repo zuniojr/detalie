@@ -15,10 +15,10 @@ export async function getStaticPaths() {
     return !id.startsWith('_drafts') && !id.includes('_drafts/');
   });
 
-  const allMetas = posts.map((p) => getPostMeta(p));
+  const allMetas = await Promise.all(posts.map((p) => getPostMeta(p)));
 
-  return posts.map((post) => {
-    const meta = getPostMeta(post);
+  return posts.map((post, i) => {
+    const meta = allMetas[i];
     // Filtrar posts relacionados (com tags semelhantes ou mais recentes)
     const relatedPosts = allMetas
       .filter((p) => p.slug !== meta.slug)

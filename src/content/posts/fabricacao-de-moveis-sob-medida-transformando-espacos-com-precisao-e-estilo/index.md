@@ -13,7 +13,7 @@ tags:
   - "moveis-personalizados"
   - "moveis-planejados"
   - "moveis-sob-medida-navegantes"
-coverImage: "cover.webp"
+coverImage: "fabricacao-de-moveis-sob-medida-transformando-espacos-com-precisao-e-estilo-capa.webp"
 ---
 
 A **fabricação de móveis sob medida** é a arte que une design personalizado, técnica artesanal e tecnologia para criar peças exclusivas que se encaixam perfeitamente no seu espaço e estilo de vida. Com mais de 30 anos de vivência no ramo, posso afirmar que esse tipo de serviço é a solução ideal para quem busca funcionalidade, beleza e durabilidade.

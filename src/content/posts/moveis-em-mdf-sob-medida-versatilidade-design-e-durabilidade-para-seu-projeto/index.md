@@ -12,7 +12,7 @@ tags:
   - "moveis-personalizados"
   - "moveis-planejados"
   - "sustentabilidade"
-coverImage: "cover.jpg"
+coverImage: "moveis-em-mdf-sob-medida-versatilidade-design-e-durabilidade-para-seu-projeto-capa.webp"
 ---
 
 Os móveis em MDF sob medida são a escolha ideal para quem deseja unir beleza, funcionalidade e aproveitamento total dos ambientes. Com a possibilidade de criar projetos exclusivos, cada detalhe é pensado para atender às necessidades e ao estilo de vida de quem utiliza o espaço.

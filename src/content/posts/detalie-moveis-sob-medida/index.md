@@ -12,7 +12,7 @@ tags:
   - "moveis-de-qualidade"
   - "moveis-para-escritorio"
   - "moveis-sob-medida-navegantes"
-coverImage: "cover.png"
+coverImage: "detalie-moveis-sob-medida-capa.webp"
 ---
 
 # **Qualidade e Personalização em Navegantes, SC**

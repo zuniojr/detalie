@@ -1,24 +1,35 @@
 // Helper para processamento dos posts do blog importados
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
-const allImages = import.meta.glob<{ default: { src: string } | string }>(
+const allImages = import.meta.glob<{ default: ImageMetadata | string }>(
   '/src/content/posts/**/*.{png,jpg,jpeg,webp,svg,gif}',
   { eager: true }
 );
 
-const assetImages = import.meta.glob<{ default: { src: string } | string }>(
+const assetImages = import.meta.glob<{ default: ImageMetadata | string }>(
   '/src/assets/images/**/*.{png,jpg,jpeg,webp}',
   { eager: true }
 );
 
-function getFallbackImage(): string {
-  const hero = assetImages['/src/assets/images/hero.webp'] || assetImages['/src/assets/images/logo.png'];
-  if (hero) {
-    return typeof hero.default === 'string' ? hero.default : hero.default?.src || '';
-  }
-  return '';
+// Não usar metadata.src direto: quando a mesma imagem existe em mais de um
+// post (conteúdo idêntico), o Vite deduplica o asset e o arquivo original
+// pode não ser emitido no build, gerando capa quebrada. getImage() emite
+// a variante otimizada e devolve a URL que realmente existe no dist.
+async function resolveImage(img: ImageMetadata | string | undefined): Promise<string> {
+  if (!img) return '';
+  if (typeof img === 'string') return img;
+  if (img.format === 'svg' || img.format === 'gif') return img.src;
+  const optimized = await getImage({ src: img, width: 1200, format: 'webp' });
+  return optimized.src;
 }
 
-export function getPostCoverImage(postSlug: string, coverImageName?: string): string {
+async function getFallbackImage(): Promise<string> {
+  const hero = assetImages['/src/assets/images/hero.webp'] || assetImages['/src/assets/images/logo.png'];
+  return resolveImage(hero?.default);
+}
+
+export async function getPostCoverImage(postSlug: string, coverImageName?: string): Promise<string> {
   if (!coverImageName) {
     return getFallbackImage();
   }
@@ -37,7 +48,7 @@ export function getPostCoverImage(postSlug: string, coverImageName?: string): st
     // É uma imagem da pasta de assets globais
     const assetMatch = assetImages[`/src/assets/images/${cleanImgName}`];
     if (assetMatch) {
-      return typeof assetMatch.default === 'string' ? assetMatch.default : assetMatch.default?.src || '';
+      return resolveImage(assetMatch.default);
     }
     return getFallbackImage();
   }
@@ -48,7 +59,7 @@ export function getPostCoverImage(postSlug: string, coverImageName?: string): st
 
   const match = allImages[keyWithImages] || allImages[keyDirect];
   if (match) {
-    return typeof match.default === 'string' ? match.default : match.default?.src || '';
+    return resolveImage(match.default);
   }
 
   return getFallbackImage();
@@ -66,7 +77,7 @@ export interface PostMeta {
   readTime: string;
 }
 
-export function getPostMeta(post: any): PostMeta {
+export async function getPostMeta(post: any): Promise<PostMeta> {
   const rawId = post.id;
   const cleanSlug = post.id.replace(/\/index$/, '').replace(/\.md$/, '');
   const title = post.data.title || 'Artigo Detaliê Móveis';
@@ -109,7 +120,7 @@ export function getPostMeta(post: any): PostMeta {
   const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
   const readTime = `${readTimeMinutes} min de leitura`;
 
-  const coverImage = getPostCoverImage(cleanSlug, post.data.coverImage);
+  const coverImage = await getPostCoverImage(cleanSlug, post.data.coverImage);
 
   return {
     slug: cleanSlug,

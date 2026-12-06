@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-sob-medida"
   - "navegantes"
-coverImage: "cover.jpeg"
+coverImage: "moveis-sob-medida-com-acabamento-fosco-ou-brilhante-em-navegantes-capa.webp"
 ---
 
 A escolha entre acabamento fosco ou brilhante para móveis sob medida em Navegantes é uma das decisões mais importantes para quem busca unir estilo, funcionalidade e personalidade no projeto. Cada tipo de acabamento oferece vantagens distintas e pode transformar completamente a atmosfera dos ambientes.

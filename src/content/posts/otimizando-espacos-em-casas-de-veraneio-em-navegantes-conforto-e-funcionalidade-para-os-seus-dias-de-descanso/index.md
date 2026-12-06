@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-sob-medida-navegantes"
   - "otimizacao-de-espacos"
-coverImage: "cover.jpg"
+coverImage: "otimizando-espacos-em-casas-de-veraneio-em-navegantes-conforto-e-funcionalidade-para-os-seus-dias-de-descanso-capa.webp"
 ---
 
 Ter uma casa de veraneio em Navegantes é o sonho de muitos que desejam curtir o litoral catarinense com conforto. Mas, como esses imóveis muitas vezes têm metragens mais compactas, **otimizar os espaços** é essencial para garantir funcionalidade e bem-estar sem abrir mão da estética.

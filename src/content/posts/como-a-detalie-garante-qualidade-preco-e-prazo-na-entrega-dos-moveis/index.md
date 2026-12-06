@@ -12,7 +12,7 @@ tags:
   - "moveis-personalizados"
   - "moveis-planejados"
   - "moveis-sob-medida"
-coverImage: "cover.jpeg"
+coverImage: "como-a-detalie-garante-qualidade-preco-e-prazo-na-entrega-dos-moveis-capa.webp"
 ---
 
 A Detaliê Móveis Sob Medida adota uma abordagem completa para garantir a satisfação dos clientes, combinando três pilares essenciais: qualidade, preço competitivo e cumprimento rigoroso dos prazos.

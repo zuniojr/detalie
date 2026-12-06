@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-sob-medida"
   - "navegantes"
-coverImage: "cover.webp"
+coverImage: "moveis-sob-medida-para-ambientes-integrados-em-navegantes-capa.webp"
 ---
 
 Ambientes integrados são tendência em Navegantes, trazendo mais amplitude, funcionalidade e convivência para casas e apartamentos. Para valorizar cada espaço e garantir praticidade no dia a dia, os móveis sob medida são a escolha ideal. Eles permitem criar ambientes fluidos, organizados e com personalidade, aproveitando ao máximo cada centímetro disponível.

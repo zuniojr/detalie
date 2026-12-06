@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-sob-medida"
   - "navegantes"
-coverImage: "cover.jpg"
+coverImage: "moveis-sob-medida-para-estudios-e-kitnets-em-navegantes-solucoes-inteligentes-para-espacos-compactos-capa.webp"
 ---
 
 Viver em estúdios e kitnets exige criatividade e planejamento para aproveitar cada centímetro do ambiente. Em Navegantes, a busca por móveis sob medida cresceu justamente por oferecer soluções inteligentes, funcionais e esteticamente agradáveis para quem deseja unir conforto, organização e estilo em espaços reduzidos.

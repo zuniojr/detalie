@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-sob-medida"
   - "projeto-3d-de-moveis"
-coverImage: "cover.jpeg"
+coverImage: "lojas-de-moveis-sob-medida-em-navegantes-capa.webp"
 ---
 
 ## Como Escolher a Ideal para Seu Projeto
