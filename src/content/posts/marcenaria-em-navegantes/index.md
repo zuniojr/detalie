@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados-navegantes"
   - "moveis-sob-medida"
   - "moveis-sob-medida-em-navegantes"
-coverImage: "cover.jpg"
+coverImage: "marcenaria-em-navegantes-capa.webp"
 ---
 
 Buscar uma boa **marcenaria em Navegantes** vai muito além de encontrar móveis bonitos.

@@ -12,7 +12,7 @@ tags:
   - "moveis-com-preco-justo"
   - "moveis-de-qualidade"
   - "moveis-personalizados"
-coverImage: "cover.webp"
+coverImage: "marcenaria-de-confianca-em-navegantes-encontre-o-melhor-para-seus-moveis-capa.webp"
 ---
 
 Se você está buscando uma marcenaria de confiança em Navegantes para transformar seus ambientes com móveis sob medida, a Detaliê Móveis Sob Medida é a escolha ideal. Com ampla experiência no setor e foco total na satisfação do cliente, a Detaliê se destaca pela qualidade, atendimento e compromisso com prazos, tornando-se referência em móveis planejados na região.

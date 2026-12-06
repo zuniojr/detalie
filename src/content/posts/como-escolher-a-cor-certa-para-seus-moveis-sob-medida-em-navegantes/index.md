@@ -12,7 +12,7 @@ tags:
   - "moveis-sob-medida"
   - "navegantes"
   - "tendencias-2025"
-coverImage: "cover.jpg"
+coverImage: "como-escolher-a-cor-certa-para-seus-moveis-sob-medida-em-navegantes-capa.webp"
 ---
 
 Escolher a cor ideal para seus móveis sob medida é uma etapa fundamental para garantir ambientes harmônicos, funcionais e que reflitam sua personalidade. Em Navegantes, onde a luminosidade natural e o estilo de vida praiano influenciam a decoração, a escolha das cores se torna ainda mais estratégica para valorizar cada espaço da casa.

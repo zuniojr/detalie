@@ -12,7 +12,7 @@ tags:
   - "moveis-sob-medida-em-navegantes"
   - "moveis-sob-medida-qualidade"
   - "organizacao-de-espacos"
-coverImage: "cover.jpeg"
+coverImage: "vantagens-dos-moveis-planejados-personalizacao-e-funcionalidade-em-navegantes-capa.webp"
 ---
 
 Investir em **móveis planejados** é a decisão inteligente para quem busca aliar design, funcionalidade e aproveitamento máximo do espaço. Em Navegantes, a crescente demanda por soluções sob medida reflete o desejo dos moradores por ambientes que expressem personalidade e otimizem o dia a dia.

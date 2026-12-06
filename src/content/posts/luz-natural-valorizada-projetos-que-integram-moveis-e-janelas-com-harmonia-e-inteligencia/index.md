@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados"
   - "moveis-que-valorizam-a-luz-natural"
   - "moveis-sob-medida-em-navegantes"
-coverImage: "cover.jpeg"
+coverImage: "luz-natural-valorizada-projetos-que-integram-moveis-e-janelas-com-harmonia-e-inteligencia-capa.webp"
 ---
 
 Poucas coisas transformam tanto um ambiente quanto a **luz natural**. Ela aquece, amplia e dá vida aos espaços.

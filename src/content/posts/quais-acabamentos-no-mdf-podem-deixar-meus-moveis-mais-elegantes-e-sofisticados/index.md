@@ -13,7 +13,7 @@ tags:
   - "moveis-sob-medida"
   - "moveis-sofisticados"
   - "vidro-em-moveis"
-coverImage: "cover.webp"
+coverImage: "quais-acabamentos-no-mdf-podem-deixar-meus-moveis-mais-elegantes-e-sofisticados-capa.webp"
 ---
 
 A escolha do acabamento é fundamental para transformar móveis em MDF em peças sofisticadas e elegantes. Os acabamentos certos agregam valor estético, durabilidade e personalidade ao ambiente, permitindo criar projetos exclusivos e alinhados às tendências mais atuais.

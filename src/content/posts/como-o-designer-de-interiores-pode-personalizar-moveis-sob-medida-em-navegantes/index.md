@@ -12,7 +12,7 @@ tags:
   - "navegantes"
   - "personalizacao"
   - "projeto-personalizado"
-coverImage: "cover.jpeg"
+coverImage: "como-o-designer-de-interiores-pode-personalizar-moveis-sob-medida-em-navegantes-capa.webp"
 ---
 
 A personalização de móveis sob medida é um diferencial para quem busca ambientes únicos, funcionais e alinhados ao próprio estilo. O designer de interiores é o profissional que transforma ideias em soluções práticas e sofisticadas, adaptando cada detalhe do projeto às necessidades do cliente.

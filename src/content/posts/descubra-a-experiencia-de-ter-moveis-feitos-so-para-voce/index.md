@@ -12,7 +12,7 @@ tags:
   - "moveis-planejados-navegantes"
   - "moveis-sob-medida-navegantes"
   - "projeto-3d-moveis"
-coverImage: "cover.webp"
+coverImage: "descubra-a-experiencia-de-ter-moveis-feitos-so-para-voce-capa.webp"
 ---
 
 Você já imaginou ter móveis criados exatamente para o seu espaço, seu estilo e sua rotina?

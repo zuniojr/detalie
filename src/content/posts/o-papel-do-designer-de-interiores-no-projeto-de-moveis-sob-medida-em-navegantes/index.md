@@ -12,7 +12,7 @@ tags:
   - "navegantes"
   - "otimizacao-de-espaco"
   - "projeto-de-interiores"
-coverImage: "cover.jpeg"
+coverImage: "o-papel-do-designer-de-interiores-no-projeto-de-moveis-sob-medida-em-navegantes-capa.webp"
 ---
 
 Quando se fala em móveis sob medida, especialmente em Navegantes, o trabalho do designer de interiores é fundamental para transformar ambientes em espaços funcionais, elegantes e personalizados. Mais do que simplesmente escolher móveis bonitos, o designer atua desde a concepção até a execução do projeto, garantindo que cada detalhe atenda às necessidades e ao estilo de vida do cliente.

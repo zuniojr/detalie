@@ -11,7 +11,7 @@ tags:
   - "moveis-com-preco-justo"
   - "moveis-de-qualidade"
   - "moveis-personalizados"
-coverImage: "cover.jpeg"
+coverImage: "como-a-detalie-combina-qualidade-preco-e-prazo-para-superar-expectativas-capa.webp"
 ---
 
 ## Como a Detaliê combina qualidade, preço e prazo para superar expectativas

@@ -10,7 +10,7 @@ tags:
   - "moveis-com-preco-justo"
   - "moveis-de-qualidade"
   - "moveis-personalizados"
-coverImage: "cover.jpg"
+coverImage: "como-a-detalie-navegantes-se-destaca-como-a-melhor-marcenaria-da-regiao-capa.webp"
 ---
 
 A Detaliê Móveis Sob Medida conquistou seu espaço como referência em marcenaria em Navegantes graças a uma combinação de diferenciais que elevam o padrão dos móveis planejados e garantem a satisfação dos clientes.

@@ -38,7 +38,7 @@ const postsWithProjectPhotos = new Set([
 const rawPosts = (await getCollection('blog')).filter(
   (p) => !p.id.startsWith('_drafts') && !p.id.includes('_drafts/')
 );
-const posts = rawPosts.map((p) => getPostMeta(p));
+const posts = await Promise.all(rawPosts.map((p) => getPostMeta(p)));
 
 // Priorizar artigos com fotos reais primeiro, mantendo ordenação por data recente
 const photoPosts = posts
