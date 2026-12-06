@@ -41,7 +41,7 @@ const pageSchema = getWebPageSchema({
   <section class="catalog-grid-section">
     <div class="container">
       <div class="categories-detail-grid">
-        {CATEGORIES.map((cat, idx) => {
+        {CATEGORIES.map((cat) => {
           const imagePath = `../../assets/images/${cat.img}`;
           const imagePromise = images[imagePath];
           if (!imagePromise) throw new Error(`Image not found: ${imagePath}`);
@@ -56,7 +56,7 @@ const pageSchema = getWebPageSchema({
                   width={600}
                   height={450}
                 />
-                <span class="card-number">0{idx + 1}</span>
+
               </div>
 
             <div class="card-info">
