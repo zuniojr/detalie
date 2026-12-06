@@ -443,3 +443,92 @@ ul, ol {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* ===================================================
+   RESPONSIVIDADE — base global (auditoria 2026-12-06)
+   Evita rolagem horizontal e cortes em telas pequenas
+   sem alterar o design: filhos de grid/flex podem
+   encolher, botões quebram texto e mídia é flexível.
+   =================================================== */
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+:where(main *, footer *, header *) {
+  min-width: 0;
+}
+
+img,
+video,
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+video,
+iframe {
+  height: auto;
+}
+
+table {
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, li, a, span {
+  overflow-wrap: break-word;
+}
+
+.btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 1.25rem;
+  }
+
+  /* Evita zoom automático do iOS ao focar campos */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  footer a {
+    display: inline-block;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+}
