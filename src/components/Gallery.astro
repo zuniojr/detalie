@@ -33,23 +33,18 @@ const displayCategories = limit
         const imagePromise = images[imagePath];
         if (!imagePromise) throw new Error(`Image not found: ${imagePath}`);
         
-        const cardHref =
-          cat.slug === 'cozinha-sob-medida'
-            ? '/cozinha-sob-medida'
-            : cat.slug === 'paineis-ripados'
-              ? '/paineis-ripados'
-              : cat.slug === 'dormitorio'
-                ? '/dormitorio'
-                : cat.slug === 'espaco-gourmet'
-                  ? '/espaco-gourmet'
-                  : cat.slug === 'banheiro'
-                    ? '/banheiro'
-                    : cat.slug === 'lavanderia'
-                      ? '/lavanderia'
-                      : `/produtos-e-servicos#${cat.slug}`;
+        const isCorporativo = cat.slug === 'corporativo';
+        const cardHref = isCorporativo
+          ? 'https://detalie.vercel.app/blog/inspiracoes-moveis-corporativos-sob-medida-escritorios-salas-reuniao'
+          : `/${cat.slug}`;
 
         return (
-          <a href={cardHref} class="gallery-card">
+          <a
+            href={cardHref}
+            class="gallery-card"
+            target={isCorporativo ? '_blank' : undefined}
+            rel={isCorporativo ? 'noopener noreferrer' : undefined}
+          >
             <div class="gallery-img-wrap">
               <Image
                 src={imagePromise()}
