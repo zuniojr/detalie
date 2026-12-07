@@ -13,6 +13,7 @@ tags:
   - "moveis-sob-medida-navegantes"
   - "organizacao-residencial"
 coverImage: "organizacao-que-liberta-menos-estresse-com-ambientes-planejados-capa.webp"
+coverPosition: "center 10%"
 ---
 
 Viver em um ambiente desorganizado gera ruído — visual, emocional e mental. Com o tempo, pequenos acúmulos se transformam em frustração, e o que deveria ser um refúgio se torna mais um motivo de estresse. Mas há uma solução simples, eficaz e duradoura: os **ambientes planejados**.

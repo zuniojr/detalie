@@ -5,6 +5,7 @@ pubDate: 2025-08-05
 categories: ["Institucional"]
 tags: ["marcenaria", "bastidores", "equipe Detaliê", "Navegantes"]
 coverImage: "bastidores-da-marcenaria-detalie-capa.webp"
+coverPosition: "center 12%"
 ---
 
 <!-- Fonte Instagram: https://www.instagram.com/p/DM-8EQSpH8E/ | Palavra-chave SEO: marcenaria em Navegantes | Alt da capa: Equipe de marcenaria trabalhando na produção de móveis sob medida -->
