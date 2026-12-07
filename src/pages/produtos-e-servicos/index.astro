@@ -7,20 +7,79 @@ import SectionTitle from '../../components/SectionTitle.astro';
 import ContactBar from '../../components/ContactBar.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import { CATEGORIES, COMPANY, CONTACT } from '../../utils/constants';
-import { getWebPageSchema } from '../../utils/schema';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { getWebPageSchema, getBreadcrumbSchema, getItemListSchema, getFAQSchema } from '../../utils/schema';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/*.{jpeg,jpg,png,gif,webp}');
 
-const pageSchema = getWebPageSchema({
-  title: `Produtos e Serviços | ${COMPANY.name}`,
-  description: `Confira o catálogo completo de ambientes planejados e móveis sob medida da ${COMPANY.name}: cozinhas, dormitórios, banheiros, closets, home office e corporativo.`,
-  url: '/produtos-e-servicos',
-});
+const pageTitle = `Produtos e Serviços: Móveis Sob Medida em Navegantes SC | ${COMPANY.name}`;
+const pageDescription =
+  'Conheça os produtos e serviços da Detaliê em Navegantes SC: cozinha planejada, closet, dormitório, banheiro, lavanderia, home office, painéis e móveis corporativos sob medida, com projeto 3D e medição no local. Peça seu orçamento.';
+
+// Descrição única de cada serviço (evita texto repetido nos cards)
+const CARD_DESCRIPTIONS: Record<string, string> = {
+  'cozinha-sob-medida':
+    'Cozinha planejada sob medida com projeto 3D, aproveitamento total do espaço, ferragens de alta tecnologia e acabamentos premium para o dia a dia da família.',
+  'paineis-ripados':
+    'Painéis ripados sob medida que trazem textura, aconchego e sofisticação para salas, quartos e ambientes comerciais, com acabamento de alto padrão.',
+  'dormitorio':
+    'Dormitórios planejados com guarda-roupas, cabeceiras e bancadas sob medida, pensados para organizar roupas e objetos sem perder conforto.',
+  'espaco-gourmet':
+    'Espaço gourmet planejado para receber bem: bancadas, armários e nichos sob medida que unem praticidade e beleza na área de lazer.',
+  'banheiro':
+    'Banheiro sob medida com gabinete, nichos e espelheira planejados para aproveitar cada centímetro e manter tudo organizado.',
+  'lavanderia':
+    'Lavanderia planejada com armários e bancadas sob medida para organizar produtos, roupas e utensílios com praticidade.',
+  'closets':
+    'Closet planejado com divisões inteligentes, gavetas e prateleiras sob medida para deixar roupas e acessórios sempre à mão.',
+  'home-office':
+    'Home office sob medida com bancada, estantes e gaveteiros planejados para trabalhar com conforto e organização em casa.',
+  'corporativo':
+    'Móveis corporativos sob medida para escritórios, recepções e salas de reunião, com imagem profissional e funcionalidade.',
+  'ambientes-personalizados':
+    'Ambientes personalizados sob medida para espaços que pedem soluções únicas, do projeto 3D à instalação final.',
+  'cabeceira-de-cama':
+    'Cabeceira de cama sob medida, estofada ou em marcenaria, para dar acabamento e aconchego ao quarto do casal ou de solteiro.',
+  'painel-de-tv':
+    'Painel de TV sob medida com rack integrado e iluminação em LED, transformando a sala em um ambiente moderno e acolhedor.',
+};
+
+const faqs = [
+  {
+    question: 'Quais móveis sob medida a Detaliê faz em Navegantes?',
+    answer:
+      'Fazemos cozinhas planejadas, closets, dormitórios, banheiros, lavanderias, home office, painéis ripados, painéis de TV, cabeceiras, espaço gourmet, ambientes personalizados e móveis corporativos, sempre sob medida para o seu espaço.',
+  },
+  {
+    question: 'O projeto 3D e a medição no local estão inclusos?',
+    answer:
+      'Sim. Nossos projetos incluem o desenho em 3D para você visualizar o ambiente antes da fabricação e a medição no local para garantir o encaixe perfeito dos móveis.',
+  },
+  {
+    question: 'Como peço um orçamento de móveis planejados?',
+    answer:
+      'É só chamar no WhatsApp pelo botão de orçamento de cada serviço nesta página ou pela página de contato. Conte o que você quer planejar e nossa equipe retorna com as orientações para o seu projeto.',
+  },
+];
+
+const pageSchema = [
+  getWebPageSchema({
+    title: pageTitle,
+    description: pageDescription,
+    url: '/produtos-e-servicos',
+  }),
+  getBreadcrumbSchema([
+    { name: 'Início', url: '/' },
+    { name: 'Produtos e Serviços', url: '/produtos-e-servicos' },
+  ]),
+  getItemListSchema(CATEGORIES.map((cat) => ({ name: cat.name, url: `/${cat.slug}` }))),
+  getFAQSchema(faqs),
+];
 ---
 
 <Layout
-  title={`Produtos e Serviços | Ambientes Planejados | ${COMPANY.name}`}
-  description={`Confira o catálogo completo de ambientes planejados e móveis sob medida da ${COMPANY.name}: cozinhas, dormitórios, banheiros, closets, home office e corporativo.`}
+  title={pageTitle}
+  description={pageDescription}
   canonical="/produtos-e-servicos"
   jsonLd={pageSchema}
 >
@@ -30,9 +89,9 @@ const pageSchema = getWebPageSchema({
   <section class="catalog-hero">
     <div class="container text-center">
       <span class="badge">Nosso Portfólio</span>
-      <h1 class="catalog-title">Ambientes Planejados Sob Medida</h1>
+      <h1 class="catalog-title">Móveis Sob Medida em Navegantes: Produtos e Serviços</h1>
       <p class="catalog-subtitle">
-        Projetos exclusivos desenvolvidos com precisão millimétrica e materiais de altíssima qualidade para cada cômodo da sua vida.
+        Projetos exclusivos desenvolvidos com precisão milimétrica e materiais de altíssima qualidade para cada cômodo da sua casa ou empresa em Navegantes e região. Escolha um serviço abaixo e veja a página completa.
       </p>
     </div>
   </section>
@@ -48,23 +107,20 @@ const pageSchema = getWebPageSchema({
 
           return (
             <div id={cat.slug} class="category-detail-card">
-              <div class="card-img-container">
+              <a href={`/${cat.slug}`} class="card-img-container" aria-label={`Ver página completa de ${cat.name}`}>
                 <Image
                   src={imagePromise()}
-                  alt={cat.name}
+                  alt={`${cat.name} sob medida em Navegantes SC - ${COMPANY.name}`}
                   loading="lazy"
                   width={600}
                   height={450}
                 />
-
-              </div>
+              </a>
 
             <div class="card-info">
               <span class="card-category-tag">Móveis Planejados</span>
               <h2>{cat.name}</h2>
-              <p>
-                Projeto 3D personalizado com aproveitamento total do espaço, ferragens de alta tecnologia, amortecedores e acabamentos premium sob medida.
-              </p>
+              <p>{CARD_DESCRIPTIONS[cat.slug]}</p>
 
               <div class="card-features">
                 <span>✔ Projeto 3D incluso</span>
@@ -82,11 +138,13 @@ const pageSchema = getWebPageSchema({
                   <WhatsAppIcon size={18} />
                   Orçar {cat.name}
                 </a>
-                {(cat.slug === 'cozinha-sob-medida' || cat.slug === 'paineis-ripados') && (
-                  <a href={`/${cat.slug}`} class="btn btn-detail">
-                    Ver Página Completa &rarr;
-                  </a>
-                )}
+                <a
+                  href={`/${cat.slug}`}
+                  class="btn btn-detail"
+                  aria-label={`Ver página completa de ${cat.name}`}
+                >
+                  Ver Página Completa &rarr;
+                </a>
               </div>
             </div>
           </div>
@@ -95,6 +153,8 @@ const pageSchema = getWebPageSchema({
       </div>
     </div>
   </section>
+
+  <FAQAccordion faqs={faqs} title="Dúvidas Frequentes sobre Nossos Produtos e Serviços" />
 
   <!-- Call to Action Final -->
   <ContactBar />
@@ -171,6 +231,7 @@ const pageSchema = getWebPageSchema({
   }
 
   .card-img-container {
+    display: block;
     position: relative;
     border-radius: var(--radius-md);
     overflow: hidden;
