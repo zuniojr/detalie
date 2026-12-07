@@ -27,6 +27,7 @@ const blogCollection = defineCollection({
     date: z.coerce.date().optional(),
     author: z.any().optional().transform((v) => (v ? String(v) : 'Detaliê Móveis')),
     coverImage: z.any().optional().transform((v) => (v ? String(v) : undefined)),
+    coverPosition: z.any().optional().transform((v) => (v ? String(v) : undefined)),
     categories: z.any().optional(),
     tags: z.any().optional(),
   }),

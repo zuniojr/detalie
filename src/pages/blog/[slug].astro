@@ -149,6 +149,7 @@ const articleSchema = {
           src={meta.coverImage}
           alt={meta.title}
           class="article-cover-img"
+          style={meta.coverPosition ? `object-position: ${meta.coverPosition}` : undefined}
           width="1000"
           height="500"
           loading="eager"

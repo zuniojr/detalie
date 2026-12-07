@@ -5,6 +5,7 @@ pubDate: 2026-06-24
 categories: ["Depoimentos"]
 tags: ["depoimento", "cozinha planejada", "atendimento", "móveis sob medida"]
 coverImage: "depoimento-cliente-cozinha-e-atendimento-capa.webp"
+coverPosition: "center 28%"
 ---
 
 <!-- Fonte Instagram: https://www.instagram.com/reel/DZ-P-W0vjPn/ | Palavra-chave SEO: depoimento móveis sob medida | Alt da capa: Cozinha planejada sob medida pronta para o uso diário da família -->
