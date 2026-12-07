@@ -6,11 +6,12 @@ interface Props {
   pubDate: Date;
   author: string;
   coverImage: string;
+  coverPosition?: string;
   tags?: string[];
   readTime?: string;
 }
 
-const { title, description, slug, pubDate, author, coverImage, tags = [], readTime } = Astro.props;
+const { title, description, slug, pubDate, author, coverImage, coverPosition, tags = [], readTime } = Astro.props;
 
 const formattedDate = new Date(pubDate).toLocaleDateString('pt-BR', {
   day: '2-digit',
@@ -22,7 +23,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString('pt-BR', {
 <article class="blog-card">
   <a href={`/blog/${slug}`} class="blog-card-img-link">
     <div class="blog-card-img-wrap">
-      <img src={coverImage} alt={title} loading="lazy" width="400" height="250" />
+      <img src={coverImage} alt={title} loading="lazy" width="400" height="250" style={coverPosition ? `object-position: ${coverPosition}` : undefined} />
       {tags.length > 0 && <span class="blog-card-tag">{tags[0]}</span>}
     </div>
   </a>
