@@ -74,6 +74,7 @@ export interface PostMeta {
   tags: string[];
   description: string;
   coverImage: string;
+  coverPosition?: string;
   readTime: string;
 }
 
@@ -131,6 +132,7 @@ export async function getPostMeta(post: any): Promise<PostMeta> {
     tags,
     description,
     coverImage,
+    coverPosition: post.data.coverPosition,
     readTime,
   };
 }
