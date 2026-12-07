@@ -109,3 +109,17 @@ export function getWebPageSchema(page: {
     },
   };
 }
+
+/** Schema ItemList (catálogo de serviços) */
+export function getItemListSchema(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: `${SITE.url}${item.url}`,
+    })),
+  };
+}
