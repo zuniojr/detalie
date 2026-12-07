@@ -153,7 +153,7 @@ const formattedFeaturedDate = featuredPost
                   data-title={post.title.toLowerCase()}
                   data-desc={post.description.toLowerCase()}
                   data-tags={post.tags.join(' ').toLowerCase()}
-                  style={index >= 12 ? 'display: none;' : ''}
+                  style={index >= 24 ? 'display: none;' : ''}
                 >
                   <BlogPostCard
                     title={post.title}
@@ -171,7 +171,7 @@ const formattedFeaturedDate = featuredPost
                   <div
                     class="blog-inline-banner"
                     data-banner-after-card={index}
-                    style={index >= 12 ? 'display: none;' : ''}
+                    style={index >= 24 ? 'display: none;' : ''}
                   >
                     <div class="banner-card">
                       <div class="banner-text">
@@ -199,10 +199,10 @@ const formattedFeaturedDate = featuredPost
             ))}
           </div>
 
-          {regularPosts.length > 12 && (
+          {regularPosts.length > 24 && (
             <div class="load-more-wrap" id="load-more-wrap">
               <button id="load-more-btn" class="btn btn-outline">
-                Carregar Mais Artigos ({regularPosts.length - 12} restantes)
+                Carregar Mais Artigos ({regularPosts.length - 24} restantes)
               </button>
             </div>
           )}
@@ -230,7 +230,7 @@ const formattedFeaturedDate = featuredPost
     const noResults = document.getElementById('no-search-results');
     const counter = document.getElementById('posts-counter');
 
-    let currentlyShown = 12;
+    let currentlyShown = 24;
 
     if (!gridItems.length) return;
 
@@ -256,7 +256,7 @@ const formattedFeaturedDate = featuredPost
     // Ação do Botão Carregar Mais
     if (loadMoreBtn) {
       loadMoreBtn.addEventListener('click', () => {
-        currentlyShown += 12;
+        currentlyShown += 24;
         updateVisibility();
       });
     }
