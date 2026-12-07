@@ -94,7 +94,7 @@ const formattedFeaturedDate = featuredPost
       <div class="container">
         <div class="featured-card">
           <a href={`/blog/${featuredPost.slug}`} class="featured-img-wrap">
-            <img src={featuredPost.coverImage} alt={featuredPost.title} loading="eager" />
+            <img src={featuredPost.coverImage} alt={featuredPost.title} loading="eager" style={featuredPost.coverPosition ? `object-position: ${featuredPost.coverPosition}` : undefined} />
             <span class="featured-badge">⭐ Destaque</span>
           </a>
           <div class="featured-content">
@@ -162,6 +162,7 @@ const formattedFeaturedDate = featuredPost
                     pubDate={post.pubDate}
                     author={post.author}
                     coverImage={post.coverImage}
+                    coverPosition={post.coverPosition}
                     tags={post.tags}
                     readTime={post.readTime}
                   />

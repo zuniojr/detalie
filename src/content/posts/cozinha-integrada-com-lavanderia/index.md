@@ -5,6 +5,7 @@ pubDate: 2026-07-27
 categories: ["Cozinhas"]
 tags: ["cozinha integrada", "lavanderia planejada", "móveis sob medida", "Navegantes"]
 coverImage: "cozinha-integrada-com-lavanderia-capa.webp"
+coverPosition: "center 18%"
 ---
 
 <!-- Fonte Instagram: https://www.instagram.com/reel/DbTi_Pyv-o9/ | Palavra-chave SEO: cozinha integrada com lavanderia | Alt da capa: Cozinha integrada com lavanderia em tons claros e marcenaria sob medida -->
